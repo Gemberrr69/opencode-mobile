@@ -226,6 +226,10 @@ class ConnectionManager constructor(
         }
         val parsed = primaryConfig.url.toHttpUrlOrNull() ?: return listOf(primaryConfig)
         if (hasExplicitPort(config.url)) return listOf(primaryConfig)
+        // OpenCode itself only serves plain HTTP on 4096. An https:// address without a port is a
+        // reverse proxy (Caddy, Cloudflare, ...), and probing :4096 first only adds a long connect
+        // timeout on servers whose firewall silently drops that port.
+        if (parsed.isHttps) return listOf(primaryConfig)
 
         val opencodeUrl = parsed.newBuilder().port(ServerUrl.DEFAULT_PORT).build().toString().trimEnd('/')
         val opencodeConfig = primaryConfig.copy(url = opencodeUrl)

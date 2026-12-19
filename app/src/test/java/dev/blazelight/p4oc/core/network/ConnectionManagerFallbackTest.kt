@@ -63,4 +63,13 @@ class ConnectionManagerFallbackTest {
         assertEquals(primary.copy(url = "http://192.168.24.25"), candidates[1])
         assertEquals(80, candidates[1].url.toHttpUrl().port)
     }
+
+    @Test
+    fun `implicit https url only tries the primary url`() {
+        val primary = ServerConfig(url = "https://example.sslip.io")
+
+        val candidates = manager.connectionCandidates(primary)
+
+        assertEquals(listOf(primary), candidates)
+    }
 }

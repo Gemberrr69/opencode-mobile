@@ -77,6 +77,11 @@ internal fun buildServerInventory(
 }
 
 private const val TAG = "ServerViewModel"
+private const val AUTO_RECONNECT_RETRY_DELAY_MS = 1500L
+
+/** Picks the Russian text when the device language is Russian. */
+internal fun msg(en: String, ru: String): String =
+    if (java.util.Locale.getDefault().language == "ru") ru else en
 
 class ServerViewModel constructor(
     private val settingsDataStore: SettingsDataStore,
@@ -143,7 +148,12 @@ class ServerViewModel constructor(
             username = lastConfig.username,
             allowInsecure = lastConfig.allowInsecure,
         )
-        val result = serverConnectionRegistry.connectAndAwait(server, password)
+        var result = serverConnectionRegistry.connectAndAwait(server, password)
+        if (result.isFailure) {
+            // Mobile networks often fail the very first request after the app wakes up.
+            kotlinx.coroutines.delay(AUTO_RECONNECT_RETRY_DELAY_MS)
+            result = serverConnectionRegistry.connectAndAwait(server, password)
+        }
 
         result.fold(
             onSuccess = { projects ->
@@ -166,7 +176,7 @@ class ServerViewModel constructor(
                         isConnecting = false,
                         connectingEndpointKey = null,
                         failedEndpointKey = endpointKey,
-                        error = "Could not reconnect to the server. Check the address and connection."
+                        error = msg("Could not reconnect to the server. Check the address and connection.", "Не удалось подключиться к сохранённому серверу. Проверь интернет и нажми «Подключиться» ещё раз.")
                     )
                 }
             }
@@ -204,7 +214,7 @@ class ServerViewModel constructor(
             val url = ServerUrl.normalizeConnectUrl(state.remoteUrl)
             if (url == null) {
                 AppLog.w(TAG, "Invalid server URL")
-                _uiState.update { it.copy(isConnecting = false, error = "Invalid server URL") }
+                _uiState.update { it.copy(isConnecting = false, error = msg("Invalid server URL", "Неверный адрес сервера")) }
                 return@launch
             }
             val password = state.password.takeIf { it.isNotBlank() }
@@ -267,18 +277,17 @@ class ServerViewModel constructor(
                     // A TLS trust failure is the only case where the self-signed escape hatch is
                     // useful, so it stays hidden until an attempt actually fails that way.
                     val tlsFailure = error.isTlsTrustFailure()
-                    // Clear password from UI state on failure too - user can re-enter
+                    // Keep the typed password so a network hiccup doesn't force re-entering it.
                     _uiState.update {
                         it.copy(
                             isConnecting = false,
                             connectingEndpointKey = null,
                             failedEndpointKey = endpointKey,
-                            password = "",
                             showTlsOptions = it.showTlsOptions || tlsFailure,
                             error = if (tlsFailure) {
-                                "The server's TLS certificate is not trusted."
+                                msg("The server's TLS certificate is not trusted.", "Сертификат сервера не прошёл проверку.")
                             } else {
-                                "Could not connect. Check the address, credentials, and network."
+                                msg("Could not connect. Check the address, credentials, and network.", "Не удалось подключиться. Проверь адрес, логин, пароль и интернет.")
                             }
                         )
                     }
@@ -335,7 +344,7 @@ class ServerViewModel constructor(
         val state = _uiState.value
         val url = ServerUrl.normalizeConnectUrl(state.remoteUrl)
         if (url == null) {
-            _uiState.update { it.copy(error = "Invalid server URL") }
+            _uiState.update { it.copy(error = msg("Invalid server URL", "Неверный адрес сервера")) }
             return
         }
         val identity = ServerIdentity.derive(url, state.serverNameCandidate ?: server.displayName)
@@ -434,8 +443,8 @@ class ServerViewModel constructor(
  * password is supplied.
  */
 internal fun ServerUiState.connectFormError(): String? = when {
-    remoteUrl.isBlank() -> "Enter a server URL"
-    password.isNotBlank() && username.isBlank() -> "Enter a username (usually opencode)"
+    remoteUrl.isBlank() -> msg("Enter a server URL", "Введи адрес сервера")
+    password.isNotBlank() && username.isBlank() -> msg("Enter a username (usually opencode)", "Введи логин (обычно opencode)")
     else -> null
 }
 
