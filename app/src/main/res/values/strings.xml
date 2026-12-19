@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">OpenCode</string>
+    <string name="update_title">Update available</string>
+    <string name="update_message">Version %1$s is available (you have %2$s). Install it now?</string>
+    <string name="update_install">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_failed">Could not download the update</string>
+    <string name="update_allow_install">Allow installing apps from this source, then tap Update again</string>
     <string name="terminal_disconnected">Terminal disconnected</string>
     <string name="terminal_exited">Terminal process exited</string>
     <string name="terminal_accessibility_label">Interactive terminal. Terminal output is visible on screen. Activate to enter commands.</string>

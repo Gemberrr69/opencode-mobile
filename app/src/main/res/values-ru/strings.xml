@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_title">Есть обновление</string>
+    <string name="update_message">Доступна версия %1$s (у тебя %2$s). Установить сейчас?</string>
+    <string name="update_install">Обновить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_downloading">Скачиваю обновление…</string>
+    <string name="update_failed">Не удалось скачать обновление</string>
+    <string name="update_allow_install">Разреши установку приложений из этого источника и снова нажми «Обновить»</string>
+</resources>

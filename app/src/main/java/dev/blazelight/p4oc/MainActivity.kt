@@ -22,6 +22,7 @@ import dev.blazelight.p4oc.core.datastore.SettingsDataStore
 import dev.blazelight.p4oc.core.log.AppLog
 import dev.blazelight.p4oc.core.notification.NotificationRoute
 import dev.blazelight.p4oc.core.notification.NotificationRouteCodec
+import dev.blazelight.p4oc.core.update.AppUpdater
 import dev.blazelight.p4oc.ui.navigation.NavGraph
 import dev.blazelight.p4oc.ui.theme.InterfaceScale
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
@@ -130,6 +131,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         recreateOnInterfaceScaleChange()
+        if (savedInstanceState == null) AppUpdater.checkOnLaunch(this, lifecycleScope)
     }
 
     /**

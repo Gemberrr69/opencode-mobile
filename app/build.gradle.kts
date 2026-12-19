@@ -22,6 +22,16 @@ android {
     compileSdk = 36
 
     signingConfigs {
+        // Постоянный ключ для сборок на GitHub (секреты SIGNING_*), чтобы обновления ставились поверх.
+        create("ci") {
+            val ciStore = System.getenv("SIGNING_STORE_FILE")
+            if (ciStore != null) {
+                storeFile = file(ciStore)
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            }
+        }
         create("release") {
             val storeFilePath = localProperties.getProperty("RELEASE_STORE_FILE")
             if (storeFilePath != null) {
@@ -37,8 +47,9 @@ android {
         applicationId = "dev.blazelight.p4oc"
         minSdk = 26
         targetSdk = 36
-        versionCode = 23
-        versionName = "0.16.1"
+        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 23
+        versionName = (findProperty("appVersionName") as String?) ?: "0.16.1"
+        buildConfigField("String", "UPDATE_REPO", "\"\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -56,7 +67,12 @@ android {
         create("githubRelease") {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (System.getenv("SIGNING_STORE_FILE") != null) {
+                signingConfigs.getByName("ci")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+            buildConfigField("String", "UPDATE_REPO", "\"Gemberrr69/opencode-mobile\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -89,6 +105,11 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+
+    // Русский перевод добавляется постепенно.
+    lint {
+        disable += "MissingTranslation"
     }
 }
 
