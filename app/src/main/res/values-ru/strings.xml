@@ -117,4 +117,5 @@
     <string name="chat_empty_description">Спроси о коде или опиши задачу</string>
     <string name="chat_input_placeholder">Напиши сообщение…</string>
     <string name="chat_input_placeholder_with_commands">Сообщение или / для команд…</string>
+    <string name="qr_scan_prompt">Наведи камеру на QR-код с компьютера</string>
 </resources>
