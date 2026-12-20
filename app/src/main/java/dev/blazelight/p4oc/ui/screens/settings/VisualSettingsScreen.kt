@@ -11,7 +11,6 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -27,6 +26,7 @@ import dev.blazelight.p4oc.terminal.TerminalFontSize
 import dev.blazelight.p4oc.ui.components.TuiStepper
 import dev.blazelight.p4oc.ui.components.TuiSwitch
 import dev.blazelight.p4oc.ui.components.TuiTopBar
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.InterfaceScale
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -54,6 +54,7 @@ class VisualSettingsViewModel constructor(
     val oledBlack: StateFlow<Boolean> = _oledBlack.asStateFlow()
 
     val availableThemes = listOf(
+        "warm" to "Warm",
         "catppuccin" to "Catppuccin Mocha",
         "catppuccin-macchiato" to "Catppuccin Macchiato",
         "catppuccin-frappe" to "Catppuccin Frappé",
@@ -173,7 +174,7 @@ fun VisualSettingsScreen(
                 title = stringResource(R.string.visual_settings_title),
                 onNavigateBack = onNavigateBack,
                 actions = {
-                    TextButton(onClick = viewModel::resetToDefaults, shape = RectangleShape) {
+                    TextButton(onClick = viewModel::resetToDefaults, shape = ChatShapes.card) {
                         Text(stringResource(R.string.visual_settings_reset))
                     }
                 }
@@ -309,7 +310,7 @@ private fun SettingsSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.md),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             colors = CardDefaults.cardColors(
                 containerColor = theme.backgroundElement
             )
@@ -481,7 +482,7 @@ private fun PreviewCard(settings: VisualSettings) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(Spacing.md),
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         colors = CardDefaults.cardColors(
             containerColor = theme.backgroundElement
         )
@@ -498,7 +499,7 @@ private fun PreviewCard(settings: VisualSettings) {
 
             Surface(
                 color = theme.accent.copy(alpha = 0.2f),
-                shape = RectangleShape
+                shape = ChatShapes.card
             ) {
                 Text(
                     text = stringResource(R.string.visual_settings_sample_message),
@@ -509,7 +510,7 @@ private fun PreviewCard(settings: VisualSettings) {
 
             Surface(
                 color = theme.backgroundPanel,
-                shape = RectangleShape
+                shape = ChatShapes.card
             ) {
                 Text(
                     "fun example(): String {\n    return \"Hello\"\n}",
@@ -548,7 +549,7 @@ private fun ToolWidgetStateSelector(
                 onClick = { onSelect(id) },
                 label = { Text(label) },
                 modifier = Modifier.fillMaxWidth(),
-                shape = RectangleShape
+                shape = ChatShapes.card
             )
         }
     }
@@ -572,7 +573,7 @@ private fun ToolWidgetPreviewSection(selectedState: String) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
             color = theme.backgroundElement.copy(alpha = 0.3f),
-            shape = RectangleShape
+            shape = ChatShapes.card
         ) {
             Column(
                 modifier = Modifier.padding(Spacing.md),

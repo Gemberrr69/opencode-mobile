@@ -112,4 +112,9 @@
     <string name="accounts_oauth_failed">Вход не завершился.</string>
     <string name="accounts_oauth_expired">Вход занял слишком много времени. Попробуй снова.</string>
     <string name="accounts_disconnect_failed">Не удалось выйти.</string>
+    <string name="cd_more_options">Ещё</string>
+    <string name="chat_empty_title">Чем могу помочь?</string>
+    <string name="chat_empty_description">Спроси о коде или опиши задачу</string>
+    <string name="chat_input_placeholder">Напиши сообщение…</string>
+    <string name="chat_input_placeholder_with_commands">Сообщение или / для команд…</string>
 </resources>

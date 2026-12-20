@@ -14,7 +14,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -22,6 +21,7 @@ import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.Question
 import dev.blazelight.p4oc.domain.model.QuestionData
 import dev.blazelight.p4oc.domain.model.QuestionOption
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -65,7 +65,7 @@ fun InlineQuestionCard(
         modifier = modifier
             .fillMaxWidth()
             .background(theme.backgroundPanel)
-            .border(Sizing.strokeMd, theme.border, RectangleShape)
+            .border(Sizing.strokeMd, theme.border, ChatShapes.card)
             .padding(Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
@@ -136,7 +136,7 @@ fun InlineQuestionCard(
                 OutlinedButton(
                     onClick = { currentQuestionIndex-- },
                     modifier = Modifier.weight(1f),
-                    shape = RectangleShape
+                    shape = ChatShapes.card
                 ) {
                     Text(stringResource(R.string.previous))
                 }
@@ -144,7 +144,7 @@ fun InlineQuestionCard(
                 OutlinedButton(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f),
-                    shape = RectangleShape
+                    shape = ChatShapes.card
                 ) {
                     Text(stringResource(R.string.skip))
                 }
@@ -160,7 +160,7 @@ fun InlineQuestionCard(
                 },
                 enabled = hasAnswer,
                 modifier = Modifier.weight(1f),
-                shape = RectangleShape
+                shape = ChatShapes.card
             ) {
                 Text(if (isLastQuestion) stringResource(R.string.submit) else stringResource(R.string.next))
             }
@@ -238,7 +238,7 @@ private fun InlineQuestionOptions(
                 singleLine = false,
                 minLines = 1,
                 maxLines = 3,
-                shape = RectangleShape,
+                shape = ChatShapes.card,
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = theme.primary,
                     unfocusedBorderColor = theme.border
@@ -253,7 +253,7 @@ private fun InlineQuestionOptions(
                         onSelectionChange(emptyList())
                     }
                     .background(theme.backgroundElement)
-                    .border(Sizing.strokeMd, theme.borderSubtle, RectangleShape)
+                    .border(Sizing.strokeMd, theme.borderSubtle, ChatShapes.card)
                     .padding(horizontal = Spacing.lg, vertical = Spacing.mdLg),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -287,7 +287,7 @@ private fun InlineOptionItem(
                 role = if (isMultiple) Role.Checkbox else Role.RadioButton
             )
             .background(bgColor)
-            .border(Sizing.strokeMd, borderColor, RectangleShape)
+            .border(Sizing.strokeMd, borderColor, ChatShapes.card)
             .padding(horizontal = Spacing.lg, vertical = Spacing.mdLg),
         horizontalArrangement = Arrangement.spacedBy(Spacing.mdLg),
         verticalAlignment = Alignment.CenterVertically

@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
@@ -30,6 +29,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.sp
 import dev.blazelight.p4oc.ui.screens.files.editor.SoraLanguageRegistry
 import dev.blazelight.p4oc.ui.screens.files.editor.SoraTextMateBootstrap
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Spacing
 
@@ -80,7 +80,7 @@ fun SyntaxHighlightedCode(
     val vScroll = rememberScrollState()
     val hScroll = rememberScrollState()
 
-    Surface(modifier = modifier, color = theme.backgroundElement, shape = RectangleShape) {
+    Surface(modifier = modifier, color = theme.backgroundElement, shape = ChatShapes.card) {
         Row(modifier = Modifier.fillMaxSize()) {
             if (showLineNumbers) {
                 Surface(

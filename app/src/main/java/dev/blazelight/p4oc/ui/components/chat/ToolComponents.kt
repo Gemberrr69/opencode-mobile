@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -37,6 +36,7 @@ import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.Part
 import dev.blazelight.p4oc.domain.model.ToolState
 import dev.blazelight.p4oc.ui.components.TuiLoadingIndicator
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -208,7 +208,7 @@ fun DiffPreview(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RectangleShape)
+            .clip(ChatShapes.card)
             .background(theme.background)
     ) {
         hunks.forEach { hunk ->
@@ -317,7 +317,7 @@ fun ToolOutputDialog(
             modifier = Modifier
                 .fillMaxWidth(0.95f)
                 .fillMaxHeight(0.85f),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = theme.background,
             border = BorderStroke(Sizing.strokeMd, theme.border)
         ) {
@@ -447,7 +447,7 @@ fun EnhancedToolPart(
 
     Surface(
         color = containerColor,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         modifier = modifier
     ) {
         Column(modifier = Modifier.padding(Spacing.lg)) {
@@ -524,7 +524,7 @@ fun EnhancedToolPart(
                     OutlinedButton(
                         onClick = { onDeny(part.callID) },
                         modifier = Modifier.weight(1f),
-                        shape = RectangleShape,
+                        shape = ChatShapes.card,
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = theme.error
                         )
@@ -534,7 +534,7 @@ fun EnhancedToolPart(
                     Button(
                         onClick = { onApprove(part.callID) },
                         modifier = Modifier.weight(1f),
-                        shape = RectangleShape,
+                        shape = ChatShapes.card,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = theme.success,
                             contentColor = theme.background
@@ -569,7 +569,7 @@ fun EnhancedToolPart(
                             if (state.output.isNotBlank() && !hasDiff) {
                                 Surface(
                                     color = theme.background,
-                                    shape = RectangleShape,
+                                    shape = ChatShapes.card,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text(
@@ -587,7 +587,7 @@ fun EnhancedToolPart(
                             if (state.output.length > 500 || hasDiff) {
                                 TextButton(
                                     onClick = { showFullOutput = true },
-                                    shape = RectangleShape,
+                                    shape = ChatShapes.card,
                                     contentPadding = PaddingValues(0.dp)
                                 ) {
                                     Text(
@@ -601,7 +601,7 @@ fun EnhancedToolPart(
                         is ToolState.Error -> {
                             Surface(
                                 color = theme.error.copy(alpha = 0.1f),
-                                shape = RectangleShape,
+                                shape = ChatShapes.card,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(

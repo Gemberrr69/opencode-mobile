@@ -53,7 +53,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -80,6 +79,7 @@ import dev.blazelight.p4oc.ui.components.status.connectionStatusColor
 import dev.blazelight.p4oc.ui.components.status.connectionStatusDescription
 import dev.blazelight.p4oc.ui.tabs.StartWorkSelection
 import dev.blazelight.p4oc.ui.tabs.StartWorkTarget
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.ProjectColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -285,8 +285,8 @@ private fun homeSearchField(query: String, onQueryChange: (String) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(Sizing.textFieldHeightSm)
-            .background(theme.backgroundPanel, RectangleShape)
-            .border(Sizing.strokeMd, theme.borderSubtle, RectangleShape)
+            .background(theme.backgroundPanel, ChatShapes.card)
+            .border(Sizing.strokeMd, theme.borderSubtle, ChatShapes.card)
             .semantics { contentDescription = searchDescription }
             .testTag("home_search_field"),
         decorationBox = { field ->
@@ -433,7 +433,7 @@ private fun emptyWorkspacesCard(
     }
     Surface(
         onClick = { workspaceActions.onAddWorkspace(null, null) },
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         color = LocalOpenCodeTheme.current.backgroundPanel,
         modifier = Modifier.fillMaxWidth().testTag("home_workspaces_empty_add"),
     ) {
@@ -499,7 +499,7 @@ private fun homeHeaderIconButton(
     val theme = LocalOpenCodeTheme.current
     Surface(
         onClick = onClick,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         color = theme.background,
         modifier = Modifier
             .size(Sizing.minTouchTarget)
@@ -530,7 +530,7 @@ private fun serverLauncherRow(server: ServerSummary, onOpen: () -> Unit) {
     val statusLabel = connectionStatusDescription(server.connectionState)
     Surface(
         onClick = onOpen,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         color = theme.backgroundPanel,
         modifier = Modifier
             .fillMaxWidth()
@@ -546,7 +546,7 @@ private fun serverLauncherRow(server: ServerSummary, onOpen: () -> Unit) {
         ) {
             Box(
                 Modifier.size(Sizing.indicatorDot)
-                    .background(statusColor, RectangleShape)
+                    .background(statusColor, ChatShapes.card)
                     .semantics { contentDescription = statusLabel },
             )
             Text(
@@ -571,7 +571,7 @@ private fun serverLauncherRow(server: ServerSummary, onOpen: () -> Unit) {
 @Composable
 private fun projectPill(workspace: WorkspaceSummary) {
     val key = "${workspace.serverRef.endpointKey}:${workspace.workspaceKey}"
-    Surface(shape = RectangleShape, color = ProjectColors.colorForProject(key)) {
+    Surface(shape = ChatShapes.card, color = ProjectColors.colorForProject(key)) {
         Text(
             workspace.displayName(),
             style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
@@ -612,7 +612,7 @@ private fun workspaceShortcut(
     if (workspaceActions == null || label == null || directory == null) {
         Surface(
             onClick = { onOpen(workspace) },
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = theme.backgroundPanel,
             modifier = Modifier.fillMaxWidth().testTag(rowTag),
         ) {
@@ -625,7 +625,7 @@ private fun workspaceShortcut(
     val handlers = remember(workspace, workspaceActions) { workspaceActions.handlersFor(workspace) }
     Box {
         Surface(
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = theme.backgroundPanel,
             modifier = Modifier
                 .fillMaxWidth()
@@ -791,7 +791,7 @@ private val SessionWorkspaceLabel: @Composable (SessionPreview, String?, (() -> 
     { session, workspaceName, onWorkspace ->
         val projectKey = "${session.serverRef.endpointKey}:${session.groupKey}"
         Surface(
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = ProjectColors.colorForProject(projectKey),
             modifier = Modifier
                 .widthIn(max = Sizing.chipMaxWidth)
@@ -888,7 +888,7 @@ private fun workspaceDetailHeader(input: WorkspaceDetailInput) {
         Box(
             Modifier
                 .size(Sizing.indicatorDotActive)
-                .background(statusColor, RectangleShape)
+                .background(statusColor, ChatShapes.card)
                 .semantics { contentDescription = statusLabel },
         )
         Text(
@@ -921,7 +921,7 @@ private fun workspaceDetailHeader(input: WorkspaceDetailInput) {
 @Composable
 private fun workspaceDetailCard(workspace: WorkspaceSummary) {
     val theme = LocalOpenCodeTheme.current
-    Surface(shape = RectangleShape, color = theme.backgroundElement, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = ChatShapes.card, color = theme.backgroundElement, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -1071,7 +1071,7 @@ private fun homeSessionRowSurface(
     if (sessionActions == null) {
         Surface(
             onClick = onResume,
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = theme.backgroundElement,
             modifier = Modifier.fillMaxWidth().testTag(testTag),
             content = content,
@@ -1098,7 +1098,7 @@ private fun homeSessionRowSurface(
     }
     Box {
         Surface(
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = theme.backgroundElement,
             modifier = Modifier
                 .fillMaxWidth()
@@ -1153,7 +1153,7 @@ private fun openWorkCard(work: OpenWorkSummary, onFocus: () -> Unit) {
     }
     val status = work.status?.label() ?: "Open"
     val theme = LocalOpenCodeTheme.current
-    Surface(shape = RectangleShape, color = theme.backgroundElement, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = ChatShapes.card, color = theme.backgroundElement, modifier = Modifier.fillMaxWidth()) {
         Row(
             Modifier.padding(Spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
@@ -1176,7 +1176,7 @@ private fun openWorkCard(work: OpenWorkSummary, onFocus: () -> Unit) {
 @Composable
 private fun infoCard(title: String, body: String) {
     val theme = LocalOpenCodeTheme.current
-    Surface(shape = RectangleShape, color = theme.backgroundElement, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = ChatShapes.card, color = theme.backgroundElement, modifier = Modifier.fillMaxWidth()) {
         infoCardContent(title, body)
     }
 }
@@ -1192,7 +1192,7 @@ private fun infoCardContent(title: String, body: String) {
 
 @Composable
 private fun compactAction(label: String, onClick: () -> Unit) {
-    Surface(onClick = onClick, shape = RectangleShape, color = LocalOpenCodeTheme.current.background) {
+    Surface(onClick = onClick, shape = ChatShapes.card, color = LocalOpenCodeTheme.current.background) {
         Text(
             label,
             modifier = Modifier.padding(Spacing.xs),

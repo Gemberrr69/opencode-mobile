@@ -68,14 +68,14 @@ val Typography = Typography(
     bodyLarge = TextStyle(
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
-        lineHeight = 20.sp, // Tightened from 24
-        letterSpacing = 0.5.sp
+        lineHeight = 24.sp, // Relaxed for chat-style reading
+        letterSpacing = 0.15.sp
     ),
     bodyMedium = TextStyle(
         fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 18.sp, // Tightened from 20
-        letterSpacing = 0.25.sp
+        fontSize = 15.sp,
+        lineHeight = 22.sp, // Relaxed for chat-style reading
+        letterSpacing = 0.1.sp
     ),
     bodySmall = TextStyle(
         fontWeight = FontWeight.Normal,

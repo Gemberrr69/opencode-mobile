@@ -21,7 +21,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -37,6 +36,7 @@ import dev.blazelight.p4oc.ui.components.TuiButton
 import dev.blazelight.p4oc.ui.components.TuiCard
 import dev.blazelight.p4oc.ui.components.TuiLoadingScreen
 import dev.blazelight.p4oc.ui.components.TuiTopBar
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -425,7 +425,7 @@ private fun ModelItem(
                 } else {
                     Color.Transparent
                 },
-                shape = RectangleShape
+                shape = ChatShapes.card
             )
             .selectable(
                 enabled = enabled,
@@ -510,7 +510,7 @@ private fun CapabilityChip(text: String) {
     val theme = LocalOpenCodeTheme.current
     Surface(
         color = theme.backgroundPanel,
-        shape = RectangleShape
+        shape = ChatShapes.card
     ) {
         Text(
             text = text,
@@ -585,7 +585,7 @@ private fun ProviderIcon(providerName: String, alpha: Float = 1f) {
     Box(
         modifier = Modifier
             .size(Sizing.iconButtonMd)
-            .background(bgColor.copy(alpha = alpha), RectangleShape),
+            .background(bgColor.copy(alpha = alpha), ChatShapes.card),
         contentAlignment = Alignment.Center
     ) {
         Text(

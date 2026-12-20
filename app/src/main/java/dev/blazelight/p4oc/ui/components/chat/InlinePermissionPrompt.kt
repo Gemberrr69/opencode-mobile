@@ -6,13 +6,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.Permission
 import dev.blazelight.p4oc.ui.permission.permissionTitle
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -78,7 +78,7 @@ fun InlinePermissionPrompt(
                         .minimumInteractiveComponentSize()
                         .heightIn(min = Sizing.minTouchTarget)
                         .testTag("permission_allow_once_${permission.id}"),
-                    shape = RectangleShape,
+                    shape = ChatShapes.card,
                     contentPadding = PaddingValues(horizontal = Spacing.sm, vertical = Spacing.none),
                     border = BorderStroke(Sizing.strokeMd, theme.success),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.success)
@@ -96,7 +96,7 @@ fun InlinePermissionPrompt(
                         .minimumInteractiveComponentSize()
                         .heightIn(min = Sizing.minTouchTarget)
                         .testTag("permission_always_allow_${permission.id}"),
-                    shape = RectangleShape,
+                    shape = ChatShapes.card,
                     contentPadding = PaddingValues(horizontal = Spacing.sm, vertical = Spacing.none),
                     border = BorderStroke(Sizing.strokeMd, theme.border),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.textMuted)
@@ -114,7 +114,7 @@ fun InlinePermissionPrompt(
                         .minimumInteractiveComponentSize()
                         .heightIn(min = Sizing.minTouchTarget)
                         .testTag("permission_deny_${permission.id}"),
-                    shape = RectangleShape,
+                    shape = ChatShapes.card,
                     contentPadding = PaddingValues(horizontal = Spacing.sm, vertical = Spacing.none),
                     border = BorderStroke(Sizing.strokeMd, theme.error),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.error)

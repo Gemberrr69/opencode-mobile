@@ -13,7 +13,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -28,6 +27,7 @@ import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.Part
 import dev.blazelight.p4oc.domain.model.ToolState
 import dev.blazelight.p4oc.ui.components.chat.ChatAttachmentList
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -285,7 +285,7 @@ private fun PendingApprovalButtonsInline(
                 .semantics { contentDescription = "Allow permission once $requestId" }
                 .testTag("tool_permission_allow_once_$requestId"),
             contentPadding = PaddingValues(horizontal = Spacing.xs, vertical = Spacing.none),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             border = BorderStroke(Sizing.strokeMd, theme.success),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.success)
         ) {
@@ -299,7 +299,7 @@ private fun PendingApprovalButtonsInline(
                 .semantics { contentDescription = "Always allow permission $requestId" }
                 .testTag("tool_permission_allow_always_$requestId"),
             contentPadding = PaddingValues(horizontal = Spacing.xs, vertical = Spacing.none),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             border = BorderStroke(Sizing.strokeMd, theme.border),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.textMuted)
         ) {
@@ -313,7 +313,7 @@ private fun PendingApprovalButtonsInline(
                 .semantics { contentDescription = "Deny permission $requestId" }
                 .testTag("tool_permission_deny_$requestId"),
             contentPadding = PaddingValues(horizontal = Spacing.xs, vertical = Spacing.none),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             border = BorderStroke(Sizing.strokeMd, theme.error),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.error)
         ) {

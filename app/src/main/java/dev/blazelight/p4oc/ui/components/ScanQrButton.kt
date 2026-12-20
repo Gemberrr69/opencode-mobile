@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.core.connect.QrScanner
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.TuiCodeFontSize
@@ -33,8 +33,8 @@ fun scanQrButton(enabled: Boolean, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .height(Sizing.buttonHeightLg)
-            .background(theme.background, RectangleShape)
-            .border(1.dp, theme.primary, RectangleShape)
+            .background(theme.background, ChatShapes.card)
+            .border(1.dp, theme.primary, ChatShapes.card)
             .clickable(enabled = enabled, role = Role.Button) { QrScanner.scan(context) }
             .testTag("scan_qr_button"),
         contentAlignment = Alignment.Center,

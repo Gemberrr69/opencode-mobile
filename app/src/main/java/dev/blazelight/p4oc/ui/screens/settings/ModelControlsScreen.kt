@@ -15,7 +15,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -37,6 +36,7 @@ import dev.blazelight.p4oc.ui.components.TuiEmptyState
 import dev.blazelight.p4oc.ui.components.TuiSnackbar
 import dev.blazelight.p4oc.ui.components.TuiTopBar
 import dev.blazelight.p4oc.ui.screens.chat.ModelSelectionCoordinator
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -394,7 +394,7 @@ fun ModelControlsScreen(
         TuiSnackbar(
             modifier = Modifier.padding(Spacing.xl),
             action = {
-                TextButton(onClick = viewModel::clearError, shape = RectangleShape) {
+                TextButton(onClick = viewModel::clearError, shape = ChatShapes.card) {
                     Text(stringResource(R.string.dismiss))
                 }
             }
@@ -442,14 +442,14 @@ private fun ProviderFilterChips(
             selected = selected == null,
             onClick = { onSelect(null) },
             label = { Text(stringResource(R.string.all)) },
-            shape = RectangleShape
+            shape = ChatShapes.card
         )
         providers.forEach { (providerId, label) ->
             FilterChip(
                 selected = selected == providerId,
                 onClick = { onSelect(if (selected == providerId) null else providerId) },
                 label = { Text(label) },
-                shape = RectangleShape
+                shape = ChatShapes.card
             )
         }
     }
@@ -482,7 +482,7 @@ internal fun ModelCard(
             .semantics {
                 if (isSelected) stateDescription = currentModelDescription
             },
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected) {
                 theme.accent.copy(alpha = 0.2f)
@@ -610,7 +610,7 @@ private fun ModelCapabilityBadge(
     Surface(
         color = theme.background,
         contentColor = theme.textMuted,
-        shape = RectangleShape
+        shape = ChatShapes.card
     ) {
         Row(
             modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs),

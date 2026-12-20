@@ -22,7 +22,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -48,6 +47,7 @@ import dev.blazelight.p4oc.ui.screens.server.ServerUiState
 import dev.blazelight.p4oc.ui.screens.server.ServerViewModel
 import dev.blazelight.p4oc.ui.screens.server.serverSetupHelpContent
 import dev.blazelight.p4oc.ui.screens.server.serverSetupHelpToggle
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -136,8 +136,8 @@ private fun setupHelpSection() {
         if (expanded) {
             serverSetupHelpContent(
                 Modifier
-                    .background(theme.backgroundElement, RectangleShape)
-                    .border(Sizing.strokeMd, theme.backgroundPanel, RectangleShape)
+                    .background(theme.backgroundElement, ChatShapes.card)
+                    .border(Sizing.strokeMd, theme.backgroundPanel, ChatShapes.card)
                     .padding(Spacing.md),
             )
         }
@@ -204,8 +204,8 @@ private fun credentialsPanel(uiState: ServerUiState, viewModel: ServerViewModel)
             modifier = Modifier
                 .fillMaxWidth()
                 .height(Sizing.buttonHeightLg)
-                .background(theme.backgroundPanel, RectangleShape)
-                .border(Sizing.strokeMd, theme.backgroundElement, RectangleShape)
+                .background(theme.backgroundPanel, ChatShapes.card)
+                .border(Sizing.strokeMd, theme.backgroundElement, ChatShapes.card)
                 .clickable(role = Role.Button) { expanded = !expanded }
                 .padding(horizontal = Spacing.lg)
                 .testTag("setup_credentials_toggle"),
@@ -445,7 +445,7 @@ private fun connectButton(uiState: ServerUiState, onConnect: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(Sizing.buttonHeightLg)
-            .background(theme.primary, RectangleShape)
+            .background(theme.primary, ChatShapes.card)
             .clickable(enabled = !uiState.isConnecting, role = Role.Button) { onConnect() }
             .testTag("setup_connect_button"),
         contentAlignment = Alignment.Center,
@@ -548,7 +548,7 @@ private fun discoveredRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(theme.backgroundPanel, RectangleShape)
+            .background(theme.backgroundPanel, ChatShapes.card)
             .clickable(enabled = !isConnecting, role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.lg, vertical = Spacing.md)
             .testTag("setup_discovered_${server.serviceName}"),
@@ -558,7 +558,7 @@ private fun discoveredRow(
         Box(
             modifier = Modifier
                 .size(Sizing.indicatorDotActive)
-                .background(theme.info, RectangleShape),
+                .background(theme.info, ChatShapes.card),
         )
         Column(Modifier.weight(1f)) {
             Text(
@@ -604,8 +604,8 @@ private fun setupInputBox(
         modifier = Modifier
             .fillMaxWidth()
             .height(options.height)
-            .background(theme.backgroundPanel, RectangleShape)
-            .border(Sizing.strokeMd, theme.borderSubtle, RectangleShape)
+            .background(theme.backgroundPanel, ChatShapes.card)
+            .border(Sizing.strokeMd, theme.borderSubtle, ChatShapes.card)
             .then(
                 if (options.contentDescription.isNotEmpty()) {
                     Modifier.semantics { contentDescription = options.contentDescription }

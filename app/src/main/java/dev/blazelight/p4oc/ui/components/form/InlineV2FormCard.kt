@@ -40,7 +40,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -52,6 +51,7 @@ import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.core.network.V2FormField
 import dev.blazelight.p4oc.core.network.V2FormInfo
 import dev.blazelight.p4oc.core.network.V2FormOption
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -74,7 +74,7 @@ fun InlineV2FormStatusCard(
         modifier = modifier
             .fillMaxWidth()
             .background(theme.backgroundPanel)
-            .border(Sizing.strokeMd, theme.border, RectangleShape)
+            .border(Sizing.strokeMd, theme.border, ChatShapes.card)
             .padding(Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
@@ -86,7 +86,7 @@ fun InlineV2FormStatusCard(
             Text(message, color = if (isLoading) theme.textMuted else theme.error)
         }
         if (onRetry != null) {
-            OutlinedButton(onClick = onRetry, shape = RectangleShape) {
+            OutlinedButton(onClick = onRetry, shape = ChatShapes.card) {
                 Text(stringResource(R.string.v2_form_refresh))
             }
         }
@@ -209,7 +209,7 @@ private fun V2FormFieldsCard(
         modifier = modifier
             .fillMaxWidth()
             .background(theme.backgroundPanel)
-            .border(Sizing.strokeMd, theme.border, RectangleShape)
+            .border(Sizing.strokeMd, theme.border, ChatShapes.card)
             .padding(Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
@@ -323,7 +323,7 @@ private fun V2FormActionRow(
             onClick = actions.onReject,
             enabled = !isSubmitting && !isLoading,
             modifier = Modifier.weight(1f),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
         ) {
             Text(stringResource(R.string.v2_form_reject))
         }
@@ -332,7 +332,7 @@ private fun V2FormActionRow(
             enabled = !isSubmitting && !isLoading && validation.unsupportedFields.isEmpty() &&
                 !validation.missingChoices && validation.hiddenFieldErrors.isEmpty(),
             modifier = Modifier.weight(1f),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
         ) {
             if (isSubmitting) {
                 CircularProgressIndicator(modifier = Modifier.size(Sizing.iconSm), strokeWidth = Spacing.hairline)
@@ -420,7 +420,7 @@ private fun V2ExternalInput(field: V2FormField, input: V2FormFieldInputState) {
         OutlinedButton(
             onClick = { input.openExternal(safeUrl) },
             modifier = Modifier.testTag("v2_form_external_open_${field.key}"),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
         ) {
             Text(field.title?.ifBlank { null } ?: stringResource(R.string.v2_form_external_open))
         }
@@ -600,7 +600,7 @@ private fun V2MultiselectCustomInput(input: V2FormFieldInputState) {
             label = { Text(stringResource(R.string.v2_form_custom_value)) },
             singleLine = true,
         )
-        OutlinedButton(onClick = input.onAddCustom, shape = RectangleShape) {
+        OutlinedButton(onClick = input.onAddCustom, shape = ChatShapes.card) {
             Text(stringResource(R.string.v2_form_add_custom))
         }
     }

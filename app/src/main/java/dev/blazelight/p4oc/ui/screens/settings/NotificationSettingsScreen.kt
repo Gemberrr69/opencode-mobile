@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -47,6 +46,7 @@ import dev.blazelight.p4oc.ui.components.TuiDropdownMenuItem
 import dev.blazelight.p4oc.ui.components.TuiSwitch
 import dev.blazelight.p4oc.ui.components.TuiTextButton
 import dev.blazelight.p4oc.ui.components.TuiTopBar
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -348,7 +348,7 @@ private fun PermissionWarningBanner(
             .fillMaxWidth()
             .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         color = theme.warning.copy(alpha = 0.1f),
-        shape = RectangleShape
+        shape = ChatShapes.card
     ) {
         Row(
             modifier = Modifier
@@ -465,7 +465,7 @@ private fun RoutingModePicker(
                 .heightIn(min = Sizing.minTouchTarget)
                 .testTag("notification_routing_$endpoint"),
             enabled = enabled,
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = Color.Transparent,
             border = BorderStroke(Sizing.strokeMd, theme.border),
         ) {

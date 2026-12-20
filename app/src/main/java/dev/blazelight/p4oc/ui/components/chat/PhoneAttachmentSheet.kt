@@ -37,7 +37,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -55,6 +54,7 @@ import dev.blazelight.p4oc.ui.screens.chat.PhoneAttachment
 import dev.blazelight.p4oc.ui.screens.chat.PhoneAttachmentIssue
 import dev.blazelight.p4oc.ui.screens.chat.PhoneAttachmentReview
 import dev.blazelight.p4oc.ui.screens.files.upload.formatFileSize
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -74,7 +74,7 @@ fun AttachmentSourceSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = theme.background,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         dragHandle = null,
     ) {
         Column(Modifier.fillMaxWidth().padding(bottom = Spacing.xl)) {
@@ -128,7 +128,7 @@ fun PhoneAttachmentSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = theme.background,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         dragHandle = null,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         modifier = Modifier.testTag("phone_attachment_review"),
@@ -351,7 +351,7 @@ private fun ReviewDestinationPanel(
     val serverName = destination.substringBefore('\n').trim()
     val folderPath = destination.substringAfter('\n', "").trim()
     Column(
-        Modifier.fillMaxWidth().border(Sizing.strokeThin, theme.border, RectangleShape)
+        Modifier.fillMaxWidth().border(Sizing.strokeThin, theme.border, ChatShapes.card)
             .padding(horizontal = Spacing.md, vertical = Spacing.sm),
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {

@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -33,8 +34,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
@@ -42,10 +41,10 @@ import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.Command
 import dev.blazelight.p4oc.ui.components.TuiLoadingIndicator
 import dev.blazelight.p4oc.ui.components.command.rememberResolvedCommandMetadata
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
-import dev.blazelight.p4oc.ui.theme.TuiCodeFontSize
 import android.view.KeyEvent as AndroidKeyEvent
 
 data class ModelOption(
@@ -273,65 +272,31 @@ fun ChatInputBar(
                     ComposerAttachmentRail(attachedFiles, workspaceDirectory, onRemoveAttachment)
                 }
 
-                Row(
+                // Chat-style composer: one rounded card with the prompt on top and the
+                // actions (attach on the left, stop/send on the right) underneath.
+                val controlSize = Sizing.iconButtonSm
+                Column(
                     modifier = Modifier
                         .padding(horizontal = Spacing.md, vertical = Spacing.sm)
-                        .fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
+                        .fillMaxWidth()
+                        .clip(ChatShapes.composer)
+                        .background(theme.backgroundPanel, ChatShapes.composer)
+                        .border(Sizing.strokeThin, theme.borderSubtle, ChatShapes.composer)
+                        .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
                 ) {
-                    // The controls rest on the same visual height. The field may grow
-                    // to four lines while the button visuals remain square.
-                    val controlSize = Sizing.iconButtonLg
-
-                    if (enabled) {
-                        ComposerSquareButton(
-                            glyph = "+",
-                            glyphColor = theme.textMuted,
-                            fillColor = Color.Transparent,
-                            borderColor = theme.border,
-                            size = controlSize,
-                            onClick = onAttachClick,
-                            contentDescription = attachDescription,
-                            testTag = "chat_attach_button",
-                        )
-                    }
-
                     Box(
                         modifier = Modifier
-                            .weight(1f)
+                            .fillMaxWidth()
                             .heightIn(min = controlSize)
-                            .border(
-                                width = Sizing.strokeMd,
-                                color = theme.border,
-                                shape = RectangleShape
-                            )
-                            .background(
-                                theme.backgroundPanel,
-                                RectangleShape
-                            )
-                            .padding(horizontal = Spacing.md),
+                            .padding(horizontal = Spacing.md, vertical = Spacing.md),
                         contentAlignment = Alignment.CenterStart
                     ) {
                         if (currentText.isEmpty()) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    "▷ ",
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontSize = TuiCodeFontSize.xxl
-                                    ),
-                                    fontFamily = FontFamily.Monospace,
-                                    color = theme.primary
-                                )
-                                Text(
-                                    inputPlaceholder,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontSize = TuiCodeFontSize.xxl
-                                    ),
-                                    fontFamily = FontFamily.Monospace,
-                                    color = theme.textMuted
-                                )
-                            }
+                            Text(
+                                inputPlaceholder,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = theme.textMuted
+                            )
                         }
                         BasicTextField(
                             state = textState,
@@ -395,11 +360,7 @@ fun ChatInputBar(
                                 }
                                 .testTag("chat_input"),
                             enabled = true,
-                            textStyle = TextStyle(
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = TuiCodeFontSize.xxl,
-                                color = theme.text
-                            ),
+                            textStyle = MaterialTheme.typography.bodyLarge.copy(color = theme.text),
                             cursorBrush = SolidColor(theme.accent),
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Text,
@@ -412,36 +373,55 @@ fun ChatInputBar(
                         )
                     }
 
-                    if (isBusy) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.xs)
+                    ) {
+                        if (enabled) {
+                            ComposerSquareButton(
+                                glyph = "+",
+                                glyphColor = theme.text,
+                                fillColor = Color.Transparent,
+                                borderColor = theme.border,
+                                size = controlSize,
+                                onClick = onAttachClick,
+                                contentDescription = attachDescription,
+                                testTag = "chat_attach_button",
+                            )
+                        }
+                        Spacer(Modifier.weight(1f))
+                        if (isBusy) {
+                            ComposerSquareButton(
+                                glyph = "■",
+                                glyphColor = theme.error,
+                                fillColor = Color.Transparent,
+                                borderColor = theme.border,
+                                size = controlSize,
+                                onClick = onAbort,
+                                contentDescription = stopDescription,
+                                testTag = "chat_abort_button",
+                            )
+                        }
+
+                        // Keep the filled design when actionable; disabled states remain
+                        // visibly muted and expose no click action.
                         ComposerSquareButton(
-                            glyph = "■",
-                            glyphColor = theme.error,
-                            fillColor = Color.Transparent,
-                            borderColor = theme.border,
+                            glyph = "↑",
+                            glyphColor = if (canSubmit) theme.background else theme.textMuted,
+                            fillColor = if (canSubmit) theme.primary else theme.backgroundElement,
+                            borderColor = if (canSubmit) theme.primary else theme.backgroundElement,
                             size = controlSize,
-                            onClick = onAbort,
-                            contentDescription = stopDescription,
-                            testTag = "chat_abort_button",
+                            enabled = canSubmit,
+                            onClick = {
+                                if (onSend()) clearInput()
+                                focusRequester.requestFocus()
+                            },
+                            contentDescription = sendContentDescription,
+                            testTag = "send_button",
+                            loading = isLoading,
                         )
                     }
-
-                    // Keep the filled design when actionable; disabled states remain
-                    // visibly muted and expose no click action.
-                    ComposerSquareButton(
-                        glyph = "↑",
-                        glyphColor = if (canSubmit) theme.background else theme.textMuted,
-                        fillColor = if (canSubmit) theme.primary else theme.backgroundPanel,
-                        borderColor = if (canSubmit) theme.primary else theme.border,
-                        size = controlSize,
-                        enabled = canSubmit,
-                        onClick = {
-                            if (onSend()) clearInput()
-                            focusRequester.requestFocus()
-                        },
-                        contentDescription = sendContentDescription,
-                        testTag = "send_button",
-                        loading = isLoading,
-                    )
                 }
             }
         }
@@ -504,8 +484,9 @@ private fun ComposerSquareButton(
         Box(
             modifier = Modifier
                 .size(size)
-                .background(fillColor, RectangleShape)
-                .border(Sizing.strokeMd, borderColor, RectangleShape),
+                .clip(ChatShapes.pill)
+                .background(fillColor, ChatShapes.pill)
+                .border(Sizing.strokeThin, borderColor, ChatShapes.pill),
             contentAlignment = Alignment.Center,
         ) {
             if (loading) {
@@ -514,7 +495,6 @@ private fun ComposerSquareButton(
                 Text(
                     text = glyph,
                     color = glyphColor,
-                    fontFamily = FontFamily.Monospace,
                     style = MaterialTheme.typography.titleMedium
                 )
             }
