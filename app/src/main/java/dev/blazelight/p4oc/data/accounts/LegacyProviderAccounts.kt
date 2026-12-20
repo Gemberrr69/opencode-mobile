@@ -8,7 +8,7 @@ import java.io.IOException
 
 /**
  * Legacy (v1) servers: every provider takes an API key through `PUT /auth/{id}`, and plugin
- * providers add browser sign-ins through `/provider/{id}/oauth/*`, addressed by method index.
+ * providers add browser sign-ins through the `/provider/{id}/oauth` routes, addressed by method index.
  */
 internal class LegacyProviderAccounts(
     private val api: OpenCodeApi,
