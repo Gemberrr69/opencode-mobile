@@ -40,14 +40,31 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
 
+  # A tag push releases that tag. Every push to main also releases, as the next patch version
+  # after the newest tag, so the app's updater always offers the latest main.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main')
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick version
+        id: version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            LAST=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1)
+            LAST=${LAST:-v0.0.0}
+            IFS=. read -r MAJOR MINOR PATCH <<< "${LAST#v}"
+            TAG="v$MAJOR.$MINOR.$((PATCH + 1))"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - uses: jdx/mise-action@v2
 
@@ -63,10 +80,11 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
           echo "$SIGNING_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           export SIGNING_STORE_FILE="$RUNNER_TEMP/release.jks"
-          VERSION_NAME="${GITHUB_REF_NAME#v}"
+          VERSION_NAME="${RELEASE_TAG#v}"
           VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
           ./gradlew :app:assembleGithubRelease -PappVersionName="$VERSION_NAME" -PappVersionCode="$VERSION_CODE"
           mkdir -p dist
@@ -75,6 +93,8 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           make_latest: true
           files: dist/*.apk
