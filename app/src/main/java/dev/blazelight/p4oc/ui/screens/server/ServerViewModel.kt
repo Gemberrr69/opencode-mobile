@@ -101,11 +101,32 @@ class ServerViewModel constructor(
         loadRecentServers()
         loadSavedServers()
         collectDiscoveryFlows()
-        if (autoReconnect) {
+        collectConnectLinks()
+        if (autoReconnect && dev.blazelight.p4oc.core.connect.ConnectLinks.pending.value == null) {
             viewModelScope.launch {
                 if (settingsDataStore.connectionSettings.first().autoReconnect) {
                     tryAutoReconnect()
                 }
+            }
+        }
+    }
+
+    /** Applies server links from a scanned QR code or an opened `opencode-mobile://` link. */
+    private fun collectConnectLinks() {
+        viewModelScope.launch {
+            dev.blazelight.p4oc.core.connect.ConnectLinks.pending.collect { pending ->
+                if (pending == null) return@collect
+                val link = dev.blazelight.p4oc.core.connect.ConnectLinks.consume() ?: return@collect
+                _uiState.update {
+                    it.copy(
+                        remoteUrl = link.url,
+                        serverNameCandidate = link.name,
+                        username = link.username ?: ServerUrl.DEFAULT_USERNAME,
+                        password = link.password.orEmpty(),
+                        error = null,
+                    )
+                }
+                connectToRemote()
             }
         }
     }

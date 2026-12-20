@@ -109,6 +109,7 @@ fun SetupScreen(
                 serverUrlField(uiState.remoteUrl, viewModel::setRemoteUrl)
                 credentialsPanel(uiState, viewModel)
                 connectButton(uiState, viewModel::connectToRemote)
+                dev.blazelight.p4oc.ui.components.scanQrButton(enabled = !uiState.isConnecting)
                 setupError(uiState.error)
                 discoverySection(uiState, viewModel)
                 setupHelpSection()

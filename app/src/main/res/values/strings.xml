@@ -1185,4 +1185,7 @@
     <string name="workspace_remove_title">Remove workspace</string>
     <string name="workspace_remove_message">Remove workspace “%1$s”? Sessions stay on the server and will be grouped by folder again.</string>
     <string name="server_close_details">Close server details</string>
+    <string name="qr_scan">Scan QR code</string>
+    <string name="qr_invalid">This QR code is not an OpenCode server link</string>
+    <string name="qr_scanner_unavailable">Could not open the QR scanner</string>
 </resources>

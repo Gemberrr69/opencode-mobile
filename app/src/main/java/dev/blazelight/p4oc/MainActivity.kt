@@ -83,6 +83,7 @@ class MainActivity : ComponentActivity() {
         splashScreen.setKeepOnScreenCondition { !startDestinationResolved }
         super.onCreate(savedInstanceState)
         pendingNotificationRoute.value = NotificationRouteCodec.read(intent)
+        if (savedInstanceState == null) offerConnectLink(intent)
 
         setContent {
             val themeMode by settingsDataStore.themeMode.collectAsStateWithLifecycle(initialValue = "system")
@@ -157,10 +158,17 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         NotificationRouteCodec.read(intent)?.let { pendingNotificationRoute.value = it }
+        offerConnectLink(intent)
     }
 
     private companion object {
         const val TAG = "MainActivity"
         const val INTERFACE_SCALE_SETTLE_MS = 400L
+    }
+
+    private fun offerConnectLink(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_VIEW) return
+        dev.blazelight.p4oc.core.connect.ConnectLinks.parse(intent.dataString)
+            ?.let(dev.blazelight.p4oc.core.connect.ConnectLinks::offer)
     }
 }

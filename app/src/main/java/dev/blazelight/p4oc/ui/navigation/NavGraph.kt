@@ -6,6 +6,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -39,6 +42,17 @@ fun NavGraph(
     pendingNotificationRoute: StateFlow<NotificationRoute?>,
     onNotificationRouteConsumed: (NotificationRoute) -> Unit,
 ) {
+    // A scanned QR code or an opened server link is applied by the connect screen, so bring one up
+    // when the link arrives while the user is already inside the app.
+    val pendingConnectLink by dev.blazelight.p4oc.core.connect.ConnectLinks.pending
+        .collectAsStateWithLifecycle()
+    LaunchedEffect(pendingConnectLink) {
+        if (pendingConnectLink == null) return@LaunchedEffect
+        val route = navController.currentBackStackEntry?.destination?.route ?: return@LaunchedEffect
+        val connectRoutes = setOf(Screen.Setup.route, Screen.Server.route, Screen.ServerManagement.route)
+        if (route !in connectRoutes) navController.navigate(Screen.ServerManagement.route)
+    }
+
     NavHost(
         navController = navController,
         startDestination = startDestination,

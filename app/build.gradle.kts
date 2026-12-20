@@ -146,6 +146,7 @@ dependencies {
 
     // Networking - OkHttp + Retrofit
     implementation(libs.okhttp)
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
     implementation(libs.okhttp.logging)
     implementation(libs.retrofit)
     implementation(libs.retrofit.serialization)

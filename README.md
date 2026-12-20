@@ -26,6 +26,16 @@ The whole thing is built around a terminal UI aesthetic. No stock Material3 card
 
 3. Enter your server URL (e.g. `http://192.168.1.100:4096`) and start chatting
 
+## Connect with a QR code
+
+Instead of typing the address and password on the phone, show a QR code on your computer and scan it with **Scan QR code** on the connect screen (or with the phone camera):
+
+```bash
+./scripts/opencode-qr.sh https://your-server.example.com opencode YOUR_PASSWORD
+```
+
+The app saves the server and connects right away; next launches reconnect automatically. The QR code contains your password, so don't share it.
+
 ## What it does
 
 You connect to an OpenCode server instance by entering its URL. From there you can:

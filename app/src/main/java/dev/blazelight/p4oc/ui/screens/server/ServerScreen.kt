@@ -399,6 +399,7 @@ private fun remoteServerSection(
             ),
         )
         connectButton(state = state, onConnect = actions.onConnect)
+        dev.blazelight.p4oc.ui.components.scanQrButton(enabled = !state.isConnecting)
     }
 }
 
