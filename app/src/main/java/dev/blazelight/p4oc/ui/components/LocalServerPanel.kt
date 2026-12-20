@@ -64,11 +64,18 @@ fun LocalServerPanel(enabled: Boolean, modifier: Modifier = Modifier) {
     var status by remember { mutableStateOf<String?>(null) }
     var statusIsError by remember { mutableStateOf(false) }
     var guideExpanded by rememberSaveable { mutableStateOf(false) }
+    val textStarting = stringResource(R.string.local_server_starting)
+    val textName = stringResource(R.string.local_server_name)
+    val textWrongPassword = stringResource(R.string.local_server_wrong_password)
+    val textTimedOut = stringResource(R.string.local_server_timed_out)
+    val textNotAllowed = stringResource(R.string.local_server_not_allowed)
+    val textPermissionDenied = stringResource(R.string.local_server_permission_denied)
+    val textInstallTermuxFirst = stringResource(R.string.local_server_install_termux_first)
 
     fun startServer() {
         starting = true
         statusIsError = false
-        status = context.getString(R.string.local_server_starting)
+        status = textStarting
         scope.launch {
             val password = credentialStore.getOrCreateLocalServerPassword()
             val result = TermuxLocalServer.start(context, password)
@@ -81,23 +88,23 @@ fun LocalServerPanel(enabled: Boolean, modifier: Modifier = Modifier) {
                             url = TermuxLocalServer.URL,
                             username = TermuxLocalServer.USERNAME,
                             password = password,
-                            name = context.getString(R.string.local_server_name),
+                            name = textName,
                         )
                     )
                 }
                 TermuxLocalServer.StartResult.WrongPassword -> {
                     statusIsError = true
-                    status = context.getString(R.string.local_server_wrong_password)
+                    status = textWrongPassword
                 }
                 TermuxLocalServer.StartResult.TimedOut -> {
                     statusIsError = true
                     guideExpanded = true
-                    status = context.getString(R.string.local_server_timed_out)
+                    status = textTimedOut
                 }
                 TermuxLocalServer.StartResult.NotAllowed -> {
                     statusIsError = true
                     guideExpanded = true
-                    status = context.getString(R.string.local_server_not_allowed)
+                    status = textNotAllowed
                 }
             }
         }
@@ -110,7 +117,7 @@ fun LocalServerPanel(enabled: Boolean, modifier: Modifier = Modifier) {
             startServer()
         } else {
             statusIsError = true
-            status = context.getString(R.string.local_server_permission_denied)
+            status = textPermissionDenied
         }
     }
 
@@ -119,7 +126,7 @@ fun LocalServerPanel(enabled: Boolean, modifier: Modifier = Modifier) {
             !TermuxLocalServer.isTermuxInstalled(context) -> {
                 guideExpanded = true
                 statusIsError = true
-                status = context.getString(R.string.local_server_install_termux_first)
+                status = textInstallTermuxFirst
             }
             !TermuxLocalServer.hasRunCommandPermission(context) ->
                 permissionLauncher.launch(TermuxLocalServer.PERMISSION_RUN_COMMAND)
