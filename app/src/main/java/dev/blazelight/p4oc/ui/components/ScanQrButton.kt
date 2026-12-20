@@ -10,7 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -28,14 +27,14 @@ import dev.blazelight.p4oc.ui.theme.TuiCodeFontSize
 @Composable
 fun scanQrButton(enabled: Boolean, modifier: Modifier = Modifier) {
     val theme = LocalOpenCodeTheme.current
-    val context = LocalContext.current
+    val scan = QrScanner.rememberScanner()
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(Sizing.buttonHeightLg)
             .background(theme.background, ChatShapes.card)
             .border(1.dp, theme.primary, ChatShapes.card)
-            .clickable(enabled = enabled, role = Role.Button) { QrScanner.scan(context) }
+            .clickable(enabled = enabled, role = Role.Button) { scan() }
             .testTag("scan_qr_button"),
         contentAlignment = Alignment.Center,
     ) {

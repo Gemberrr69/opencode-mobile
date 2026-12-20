@@ -1232,4 +1232,5 @@
     <string name="accounts_oauth_expired">Signing in took too long. Try again.</string>
     <string name="accounts_disconnect_failed">Could not sign out.</string>
     <string name="cd_more_options">More options</string>
+    <string name="qr_scan_prompt">Point the camera at the QR code from your computer</string>
 </resources>
