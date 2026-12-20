@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.core.network.DiscoveredServer
 import dev.blazelight.p4oc.core.network.DiscoveryState
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -72,7 +72,7 @@ private fun discoveredServerRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(theme.backgroundPanel, RectangleShape)
+            .background(theme.backgroundPanel, ChatShapes.card)
             .clickable(enabled = !isConnecting, role = Role.Button) {
                 onServerClick(server)
             }
@@ -84,7 +84,7 @@ private fun discoveredServerRow(
         Box(
             modifier = Modifier
                 .size(Sizing.indicatorDotActive)
-                .background(theme.info, RectangleShape),
+                .background(theme.info, ChatShapes.card),
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(

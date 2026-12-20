@@ -12,7 +12,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
@@ -22,6 +21,7 @@ import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.Part
 import dev.blazelight.p4oc.domain.model.ToolState
 import dev.blazelight.p4oc.ui.components.TuiLoadingIndicator
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -499,7 +499,7 @@ fun TaskWidgetExpanded(
             )
             Surface(
                 color = theme.secondary.copy(alpha = 0.2f),
-                shape = RectangleShape
+                shape = ChatShapes.card
             ) {
                 Text(
                     text = subagentType,
@@ -554,7 +554,7 @@ fun TaskWidgetExpanded(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(Sizing.buttonHeightSm),
-                shape = RectangleShape,
+                shape = ChatShapes.card,
                 contentPadding = PaddingValues(horizontal = Spacing.md)
             ) {
                 Icon(
@@ -594,7 +594,7 @@ internal fun PendingApprovalButtons(
             modifier = Modifier
                 .weight(1f)
                 .height(Sizing.buttonHeightSm),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             contentPadding = PaddingValues(horizontal = Spacing.md)
         ) {
             Text(stringResource(R.string.deny), style = MaterialTheme.typography.labelSmall)
@@ -604,7 +604,7 @@ internal fun PendingApprovalButtons(
             modifier = Modifier
                 .weight(1f)
                 .height(Sizing.buttonHeightSm),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             contentPadding = PaddingValues(horizontal = Spacing.md)
         ) {
             Text(stringResource(R.string.allow), style = MaterialTheme.typography.labelSmall)

@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
@@ -40,6 +39,7 @@ import dev.blazelight.p4oc.ui.components.session.SessionActionSubject
 import dev.blazelight.p4oc.ui.components.session.rememberSessionActionsState
 import dev.blazelight.p4oc.ui.components.session.sessionActionGestures
 import dev.blazelight.p4oc.ui.components.status.SessionStatusRow
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.ProjectColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -368,7 +368,7 @@ fun SessionListScreen(
                         .align(Alignment.BottomCenter)
                         .padding(Spacing.md),
                     action = {
-                        TextButton(onClick = viewModel::clearError, shape = RectangleShape) {
+                        TextButton(onClick = viewModel::clearError, shape = ChatShapes.card) {
                             Text(stringResource(R.string.sessions_dismiss))
                         }
                     }
@@ -394,7 +394,7 @@ private fun SessionSearchField(
         focusRequester.requestFocus()
         keyboardController?.show()
     }
-    Surface(color = theme.backgroundPanel, shape = RectangleShape, modifier = Modifier.fillMaxWidth()) {
+    Surface(color = theme.backgroundPanel, shape = ChatShapes.card, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -652,7 +652,7 @@ private fun SessionCard(
             isSubAgent -> theme.backgroundElement.copy(alpha = 0.7f)
             else -> theme.backgroundElement
         },
-        shape = RectangleShape
+        shape = ChatShapes.card
     ) {
         Row(
             modifier = Modifier
@@ -791,7 +791,7 @@ private fun ProjectChip(
     Surface(
         onClick = onClick ?: {},
         enabled = onClick != null,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         color = ProjectColors.colorForProject(projectKey),
         modifier = modifier
     ) {

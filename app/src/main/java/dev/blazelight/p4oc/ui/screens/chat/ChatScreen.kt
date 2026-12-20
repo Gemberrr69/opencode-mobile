@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,6 +33,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
@@ -1162,11 +1165,10 @@ private fun ChatTopBar(
                     onClick = { showOverflow = true },
                     modifier = Modifier.size(Sizing.iconButtonLg).testTag("chat_overflow_button")
                 ) {
-                    Text(
-                        text = "≡",
-                        color = theme.text,
-                        fontFamily = FontFamily.Monospace,
-                        style = MaterialTheme.typography.headlineSmall
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = stringResource(R.string.cd_more_options),
+                        tint = theme.text
                     )
                 }
                 DropdownMenu(
@@ -1233,24 +1235,24 @@ private fun ConnectionDot(state: ConnectionState) {
 private fun EmptyChatView(modifier: Modifier = Modifier) {
     val theme = LocalOpenCodeTheme.current
     Column(
-        modifier = modifier.padding(Spacing.lg),
+        modifier = modifier.padding(Spacing.xl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
         Text(
-            text = "◇",
-            style = MaterialTheme.typography.displayMedium,
-            color = theme.textMuted
-        )
-        Text(
             text = stringResource(R.string.chat_empty_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = theme.text
+            style = MaterialTheme.typography.headlineMedium.copy(
+                fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Normal
+            ),
+            color = theme.text,
+            textAlign = TextAlign.Center
         )
         Text(
             text = stringResource(R.string.chat_empty_description),
             style = MaterialTheme.typography.bodyMedium,
-            color = theme.textMuted
+            color = theme.textMuted,
+            textAlign = TextAlign.Center
         )
     }
 }

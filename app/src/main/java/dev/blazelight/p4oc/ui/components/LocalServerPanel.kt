@@ -29,7 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -42,6 +41,7 @@ import dev.blazelight.p4oc.core.connect.ConnectLink
 import dev.blazelight.p4oc.core.connect.ConnectLinks
 import dev.blazelight.p4oc.core.local.TermuxLocalServer
 import dev.blazelight.p4oc.core.security.CredentialStore
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -139,8 +139,8 @@ fun LocalServerPanel(enabled: Boolean, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(Sizing.buttonHeightLg)
-                .background(theme.background, RectangleShape)
-                .border(Sizing.strokeMd, theme.accent, RectangleShape)
+                .background(theme.background, ChatShapes.card)
+                .border(Sizing.strokeMd, theme.accent, ChatShapes.card)
                 .clickable(enabled = enabled && !starting, role = Role.Button, onClick = { onStartClick() })
                 .testTag("local_server_button"),
             contentAlignment = Alignment.Center,
@@ -186,8 +186,8 @@ private fun LocalServerGuide(context: Context) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(theme.backgroundElement, RectangleShape)
-            .border(Sizing.strokeMd, theme.backgroundPanel, RectangleShape)
+            .background(theme.backgroundElement, ChatShapes.card)
+            .border(Sizing.strokeMd, theme.backgroundPanel, ChatShapes.card)
             .padding(Spacing.md),
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
@@ -224,7 +224,7 @@ private fun LocalServerGuide(context: Context) {
             color = theme.textMuted,
             modifier = Modifier
                 .fillMaxWidth()
-                .background(theme.background, RectangleShape)
+                .background(theme.background, ChatShapes.card)
                 .padding(Spacing.sm),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {

@@ -136,7 +136,7 @@ private fun markdownRenderColors(
 private fun MarkdownParagraph(text: String, colors: MarkdownRenderColors) {
     MarkdownText(
         text = inlineMarkdown(text.trim(), colors),
-        style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
+        style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 24.sp),
         color = colors.text,
     )
 }
@@ -158,7 +158,7 @@ private fun MarkdownText(
 
 @Composable
 private fun MarkdownList(items: List<MarkdownListItem>, colors: MarkdownRenderColors) {
-    val markerStyle = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp)
+    val markerStyle = MaterialTheme.typography.bodyMedium.copy(lineHeight = 24.sp)
     val markerWidth = rememberListMarkerWidth(items, markerStyle)
     Column(
         modifier = Modifier.padding(horizontal = Spacing.xs),
@@ -187,7 +187,7 @@ private fun MarkdownList(items: List<MarkdownListItem>, colors: MarkdownRenderCo
                 )
                 Text(
                     text = inlineMarkdown(item.text, colors),
-                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
+                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 24.sp),
                     color = colors.text,
                     modifier = Modifier.weight(1f),
                 )
@@ -243,7 +243,7 @@ private fun MarkdownQuote(lines: List<String>, colors: MarkdownRenderColors) {
         )
         Text(
             text = inlineMarkdown(lines.joinToString("\n"), colors),
-            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
+            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 24.sp),
             color = colors.muted,
             modifier = Modifier.weight(1f),
         )
@@ -491,7 +491,7 @@ private fun headingStyle(level: Int): TextStyle {
         1 -> typography.titleLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 28.sp)
         2 -> typography.titleMedium.copy(fontWeight = FontWeight.Bold, lineHeight = 24.sp)
         3 -> typography.titleSmall.copy(fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)
-        else -> typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, lineHeight = 20.sp)
+        else -> typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, lineHeight = 24.sp)
     }
 }
 

@@ -9,7 +9,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -24,6 +23,7 @@ import dev.blazelight.p4oc.ui.components.TuiAlertDialog
 import dev.blazelight.p4oc.ui.components.TuiLoadingScreen
 import dev.blazelight.p4oc.ui.components.TuiTextButton
 import dev.blazelight.p4oc.ui.components.TuiTopBar
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -272,7 +272,7 @@ private fun SkillCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         onClick = onClick,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         colors = CardDefaults.cardColors(containerColor = theme.backgroundElement)
     ) {
         Row(
@@ -288,7 +288,7 @@ private fun SkillCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
-                    shape = RectangleShape,
+                    shape = ChatShapes.card,
                     color = if (skill.isEnabled) {
                         theme.success.copy(alpha = 0.2f)
                     } else {
@@ -318,7 +318,7 @@ private fun SkillCard(
                             fontWeight = FontWeight.Medium
                         )
                         Surface(
-                            shape = RectangleShape,
+                            shape = ChatShapes.card,
                             color = if (skill.isEnabled) {
                                 theme.success.copy(alpha = 0.2f)
                             } else {

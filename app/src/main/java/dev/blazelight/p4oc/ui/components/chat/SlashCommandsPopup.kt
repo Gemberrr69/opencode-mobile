@@ -15,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -34,6 +33,7 @@ import androidx.compose.ui.window.PopupProperties
 import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.Command
 import dev.blazelight.p4oc.domain.model.CommandSource
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -75,8 +75,8 @@ fun SlashCommandsPopup(
                 .heightIn(max = 220.dp)
                 .padding(bottom = Spacing.xs)
                 .testTag("slash_commands_popup")
-                .border(Sizing.strokeMd, theme.border, RectangleShape),
-            shape = RectangleShape,
+                .border(Sizing.strokeMd, theme.border, ChatShapes.card),
+            shape = ChatShapes.card,
             color = theme.background,
             shadowElevation = 8.dp
         ) {

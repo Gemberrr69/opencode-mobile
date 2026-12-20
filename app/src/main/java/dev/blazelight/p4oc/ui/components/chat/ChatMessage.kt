@@ -13,7 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -27,17 +27,22 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.blazelight.p4oc.R
 import dev.blazelight.p4oc.domain.model.*
 import dev.blazelight.p4oc.ui.components.TuiLoadingIndicator
 import dev.blazelight.p4oc.ui.components.toolwidgets.ToolGroupWidget
 import dev.blazelight.p4oc.ui.components.toolwidgets.ToolWidgetState
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+
+private const val USER_BUBBLE_MAX_WIDTH_FRACTION = 0.85f
+private val USER_TEXT_LINE_HEIGHT = 22.sp
 
 internal fun MessageWithParts.hasVisibleUserText(): Boolean =
     message is Message.User && parts.any { part ->
@@ -138,16 +143,19 @@ private fun UserMessage(
     if (textParts.isEmpty() && fileParts.isEmpty()) return
     val text = textParts.joinToString("\n") { it.text }
 
-    // TUI style: flat panel surface with a "you" label — matches the design's user block.
+    // Chat style: a soft rounded bubble aligned to the end, like modern mobile chat apps.
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = Spacing.xs)
+            .padding(vertical = Spacing.sm),
+        contentAlignment = Alignment.CenterEnd
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .background(theme.backgroundPanel)
+                .fillMaxWidth(USER_BUBBLE_MAX_WIDTH_FRACTION)
+                .wrapContentWidth(Alignment.End)
+                .clip(ChatShapes.bubble)
+                .background(theme.backgroundElement, ChatShapes.bubble)
                 .then(
                     if (text.isNotBlank()) {
                         Modifier.combinedClickable(
@@ -162,7 +170,7 @@ private fun UserMessage(
                         Modifier
                     }
                 )
-                .padding(horizontal = Spacing.mdLg, vertical = Spacing.md)
+                .padding(horizontal = Spacing.lg, vertical = Spacing.md)
         ) {
             val revertEndInset = if (onRevert != null) {
                 with(density) { revertActionWidthPx.toDp() } + Spacing.sm
@@ -171,19 +179,14 @@ private fun UserMessage(
             }
 
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(end = revertEndInset)
+                modifier = Modifier.padding(end = revertEndInset)
             ) {
-                Text(
-                    text = stringResource(R.string.chat_user_label),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontFamily = FontFamily.Monospace,
-                    color = theme.textMuted,
-                    modifier = Modifier.padding(bottom = Spacing.xxs)
-                )
                 if (text.isNotBlank()) {
-                    StreamingMarkdown(text = text, modifier = Modifier.fillMaxWidth())
+                    Text(
+                        text = text,
+                        style = MaterialTheme.typography.bodyMedium.copy(lineHeight = USER_TEXT_LINE_HEIGHT),
+                        color = theme.text
+                    )
                 }
                 if (fileParts.isNotEmpty()) {
                     if (text.isNotBlank()) Spacer(Modifier.height(Spacing.sm))
@@ -198,7 +201,7 @@ private fun UserMessage(
                         color = theme.background,
                         modifier = Modifier
                             .padding(top = Spacing.xs)
-                            .background(theme.primary, RectangleShape)
+                            .background(theme.primary, ChatShapes.pill)
                             .padding(horizontal = Spacing.xs, vertical = Spacing.hairline)
                     )
                 }
@@ -428,7 +431,7 @@ private fun AssistantError(error: MessageError, onProviderAuthRequired: ((String
             if (isAuth && error.providerID != null && onProviderAuthRequired != null) {
                 OutlinedButton(
                     onClick = { onProviderAuthRequired(error.providerID) },
-                    shape = RectangleShape,
+                    shape = ChatShapes.card,
                     contentPadding = PaddingValues(horizontal = Spacing.md, vertical = Spacing.none),
                     border = BorderStroke(Sizing.strokeMd, theme.primary),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.primary)
@@ -513,7 +516,7 @@ private fun ReasoningPart(part: Part.Reasoning) {
     Surface(
         onClick = { expanded = !expanded },
         color = theme.warning.copy(alpha = 0.1f),
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(Spacing.sm)) {
@@ -620,7 +623,7 @@ private fun CompactPatchPart(part: Part.Patch) {
     Surface(
         onClick = { expanded = !expanded },
         color = theme.backgroundElement,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(Spacing.sm)) {

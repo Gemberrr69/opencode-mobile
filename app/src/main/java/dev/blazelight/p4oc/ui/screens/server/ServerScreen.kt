@@ -16,7 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -47,6 +46,7 @@ import dev.blazelight.p4oc.ui.components.TuiSwitch
 import dev.blazelight.p4oc.ui.components.TuiTopBar
 import dev.blazelight.p4oc.ui.components.status.serverStatusVisual
 import dev.blazelight.p4oc.ui.tabs.TabManager
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -292,7 +292,7 @@ private fun manualServerSection(
         OutlinedButton(
             onClick = onShowManualForm,
             modifier = Modifier.fillMaxWidth().testTag("server_add_button"),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
         ) {
             Icon(Icons.Default.Add, contentDescription = null)
             Spacer(Modifier.width(Spacing.sm))
@@ -317,8 +317,8 @@ private val serverError: @Composable (String?) -> Unit = { error ->
     error?.let {
         Surface(
             color = theme.error.copy(alpha = 0.1f),
-            shape = RectangleShape,
-            modifier = Modifier.border(Sizing.strokeMd, theme.error.copy(alpha = 0.3f), RectangleShape),
+            shape = ChatShapes.card,
+            modifier = Modifier.border(Sizing.strokeMd, theme.error.copy(alpha = 0.3f), ChatShapes.card),
         ) {
             Row(
                 modifier = Modifier.padding(Spacing.md),
@@ -423,8 +423,8 @@ private fun remoteUrlField(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(Sizing.buttonHeightLg)
-                .background(theme.backgroundPanel, RectangleShape)
-                .border(Sizing.strokeMd, theme.primary, RectangleShape)
+                .background(theme.backgroundPanel, ChatShapes.card)
+                .border(Sizing.strokeMd, theme.primary, ChatShapes.card)
                 .semantics { this.contentDescription = contentDescription }
                 .testTag("server_url_input"),
             textStyle = TextStyle(
@@ -478,8 +478,8 @@ private fun credentialsSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(Sizing.buttonHeightLg)
-                .background(theme.backgroundPanel, RectangleShape)
-                .border(Sizing.strokeMd, theme.backgroundElement, RectangleShape)
+                .background(theme.backgroundPanel, ChatShapes.card)
+                .border(Sizing.strokeMd, theme.backgroundElement, ChatShapes.card)
                 .clickable(role = Role.Button) { controls.onToggleExpanded() }
                 .padding(horizontal = Spacing.lg)
                 .testTag("server_credentials_toggle"),
@@ -647,8 +647,8 @@ private fun serverFieldBox(
         modifier = Modifier
             .fillMaxWidth()
             .height(Sizing.textFieldHeightSm)
-            .background(theme.backgroundPanel, RectangleShape)
-            .border(Sizing.strokeMd, theme.borderSubtle, RectangleShape)
+            .background(theme.backgroundPanel, ChatShapes.card)
+            .border(Sizing.strokeMd, theme.borderSubtle, ChatShapes.card)
             .semantics { contentDescription = options.contentDescription }
             .testTag(options.testTag),
         textStyle = TextStyle(
@@ -721,7 +721,7 @@ private fun connectButton(state: RemoteServerState, onConnect: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(Sizing.buttonHeightLg)
-            .background(theme.primary, RectangleShape)
+            .background(theme.primary, ChatShapes.card)
             .clickable(enabled = !state.isConnecting, role = Role.Button) { onConnect() }
             .testTag("server_connect_button"),
         contentAlignment = Alignment.Center,
@@ -815,7 +815,7 @@ private fun savedServerRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(theme.backgroundPanel, RectangleShape)
+            .background(theme.backgroundPanel, ChatShapes.card)
             .clickable(enabled = !isConnecting, role = Role.Button) {
                 actions.onServerClick(server)
             }
@@ -826,7 +826,7 @@ private fun savedServerRow(
         Box(
             modifier = Modifier
                 .size(Sizing.indicatorDotActive)
-                .background(statusVisual.color, RectangleShape)
+                .background(statusVisual.color, ChatShapes.card)
                 .semantics { contentDescription = statusVisual.contentDescription },
         )
         savedServerDetails(entry, openTabCount, Modifier.weight(1f))
@@ -922,7 +922,7 @@ private fun savedServerEditor(presentation: SavedServerEditorPresentation) {
     val viewModel = presentation.viewModel
     val theme = LocalOpenCodeTheme.current
     var confirmRemoval by remember { mutableStateOf(false) }
-    Surface(color = theme.backgroundElement, shape = RectangleShape) {
+    Surface(color = theme.backgroundElement, shape = ChatShapes.card) {
         savedServerEditorForm(presentation) { confirmRemoval = true }
     }
     if (confirmRemoval) {
@@ -962,7 +962,7 @@ private fun savedServerEditorForm(presentation: SavedServerEditorPresentation, o
             onClick = { viewModel.saveSavedServer(server) },
             enabled = uiState.remoteUrl.isNotBlank() && !uiState.isConnecting,
             modifier = Modifier.fillMaxWidth().testTag("saved_server_save"),
-            shape = RectangleShape,
+            shape = ChatShapes.card,
         ) {
             Icon(Icons.Default.Save, null)
             Spacer(Modifier.width(Spacing.sm))

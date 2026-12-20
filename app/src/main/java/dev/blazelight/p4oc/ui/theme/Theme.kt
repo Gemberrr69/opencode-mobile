@@ -29,20 +29,35 @@ val LocalOpenCodeTheme = staticCompositionLocalOf<OpenCodeTheme> {
 }
 
 /**
- * TUI shapes - ZERO roundness, full terminal aesthetic.
- * All shapes use RoundedCornerShape(0.dp) for consistent sharp corners.
+ * App shapes - soft, rounded corners in the style of modern mobile chat apps.
+ * The name is kept for compatibility with existing call sites.
  */
 val TuiShapes = Shapes(
-    extraSmall = RoundedCornerShape(0.dp),
-    small = RoundedCornerShape(0.dp),
-    medium = RoundedCornerShape(0.dp),
-    large = RoundedCornerShape(0.dp),
-    extraLarge = RoundedCornerShape(0.dp)
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
+
+/** Chat-specific shapes: message bubbles, the composer card and round buttons. */
+object ChatShapes {
+    /** User message bubble. */
+    val bubble = RoundedCornerShape(20.dp)
+
+    /** Composer card around the prompt field. */
+    val composer = RoundedCornerShape(26.dp)
+
+    /** Small cards: tool calls, reasoning, code blocks. */
+    val card = RoundedCornerShape(12.dp)
+
+    /** Round icon buttons and badges. */
+    val pill = RoundedCornerShape(percent = 50)
+}
 
 @Composable
 fun PocketCodeTheme(
-    themeName: String = "catppuccin",
+    themeName: String = "warm",
     darkTheme: Boolean = isSystemInDarkTheme(),
     oledBlack: Boolean = false,
     content: @Composable () -> Unit

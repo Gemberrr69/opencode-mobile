@@ -11,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.ViewModel
@@ -27,6 +26,7 @@ import dev.blazelight.p4oc.ui.components.TuiButton
 import dev.blazelight.p4oc.ui.components.TuiLoadingScreen
 import dev.blazelight.p4oc.ui.components.TuiTextButton
 import dev.blazelight.p4oc.ui.components.TuiTopBar
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -262,7 +262,7 @@ private fun AgentCard(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         onClick = onClick,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         color = theme.backgroundElement,
     ) {
         Row(
@@ -277,7 +277,7 @@ private fun AgentCard(
                 modifier = Modifier
                     .padding(top = Spacing.xs)
                     .size(Sizing.indicatorDotActive)
-                    .background(agentColor, RectangleShape)
+                    .background(agentColor, ChatShapes.card)
             )
             Column(modifier = Modifier.weight(1f)) {
                 Row(
@@ -293,7 +293,7 @@ private fun AgentCard(
                         color = theme.text
                     )
                     if (agent.isBuiltIn) {
-                        Surface(shape = RectangleShape, color = agentColor) {
+                        Surface(shape = ChatShapes.card, color = agentColor) {
                             Text(
                                 text = stringResource(R.string.agents_builtin),
                                 style = MaterialTheme.typography.labelSmall.copy(
@@ -392,7 +392,7 @@ private fun AgentSystemPrompt(prompt: String, backgroundColor: Color) {
         style = MaterialTheme.typography.labelLarge,
         fontWeight = FontWeight.Medium,
     )
-    Surface(shape = RectangleShape, color = backgroundColor) {
+    Surface(shape = ChatShapes.card, color = backgroundColor) {
         Text(
             text = prompt.take(500) + if (prompt.length > 500) "..." else "",
             style = MaterialTheme.typography.bodySmall.copy(

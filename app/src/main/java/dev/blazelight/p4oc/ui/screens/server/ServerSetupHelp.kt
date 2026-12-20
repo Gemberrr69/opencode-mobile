@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -32,6 +31,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import dev.blazelight.p4oc.R
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -51,7 +51,7 @@ internal fun serverSetupHelpSection() {
     Column {
         serverSetupHelpToggle(expanded, "server_setup_help_toggle") { expanded = !expanded }
         AnimatedVisibility(expanded) {
-            Surface(color = theme.backgroundElement, shape = RectangleShape) {
+            Surface(color = theme.backgroundElement, shape = ChatShapes.card) {
                 serverSetupHelpContent(Modifier.padding(Spacing.md))
             }
         }
@@ -73,8 +73,8 @@ internal fun serverSetupHelpToggle(
         modifier = Modifier
             .fillMaxWidth()
             .height(Sizing.buttonHeightLg)
-            .background(theme.backgroundPanel, RectangleShape)
-            .border(Sizing.strokeMd, theme.backgroundElement, RectangleShape)
+            .background(theme.backgroundPanel, ChatShapes.card)
+            .border(Sizing.strokeMd, theme.backgroundElement, ChatShapes.card)
             .clickable(role = Role.Button) { onToggle() }
             .padding(horizontal = Spacing.lg)
             .testTag(testTag),
@@ -135,11 +135,11 @@ private fun setupHelpTip() {
     val theme = LocalOpenCodeTheme.current
     Surface(
         color = theme.primary.copy(alpha = TIP_FILL_ALPHA),
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         modifier = Modifier.border(
             Sizing.strokeThin,
             theme.primary.copy(alpha = TIP_BORDER_ALPHA),
-            RectangleShape,
+            ChatShapes.card,
         ),
     ) {
         Column(
@@ -204,8 +204,8 @@ private fun commandBlock(command: String) {
     val theme = LocalOpenCodeTheme.current
     Surface(
         color = theme.background,
-        shape = RectangleShape,
-        modifier = Modifier.border(Sizing.strokeThin, theme.border, RectangleShape),
+        shape = ChatShapes.card,
+        modifier = Modifier.border(Sizing.strokeThin, theme.border, ChatShapes.card),
     ) {
         Text(
             text = dimComments(command, theme.textMuted),

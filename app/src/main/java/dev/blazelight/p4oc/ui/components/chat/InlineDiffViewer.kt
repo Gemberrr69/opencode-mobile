@@ -11,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -21,6 +20,7 @@ import dev.blazelight.p4oc.ui.diff.ParsedDiffLine
 import dev.blazelight.p4oc.ui.diff.ParsedDiffLineType
 import dev.blazelight.p4oc.ui.diff.ParsedDiffParser
 import dev.blazelight.p4oc.ui.diff.allHunks
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -44,7 +44,7 @@ fun InlineDiffViewer(
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = theme.backgroundElement,
-        shape = RectangleShape
+        shape = ChatShapes.card
     ) {
         Column {
             Surface(
@@ -203,7 +203,7 @@ fun PatchDiffViewer(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = theme.backgroundElement,
-                shape = RectangleShape
+                shape = ChatShapes.card
             ) {
                 Column {
                     Surface(

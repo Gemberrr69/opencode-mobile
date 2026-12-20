@@ -16,7 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -30,6 +29,7 @@ import dev.blazelight.p4oc.core.filetype.FileTypeCategory
 import dev.blazelight.p4oc.core.filetype.FileTypeClassifier
 import dev.blazelight.p4oc.domain.model.FileNode
 import dev.blazelight.p4oc.ui.components.TuiLoadingScreen
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -91,8 +91,8 @@ fun FilePickerDialog(
             modifier = Modifier
                 .fillMaxWidth(0.95f)
                 .fillMaxHeight(0.85f)
-                .border(Sizing.strokeMd, theme.border, RectangleShape),
-            shape = RectangleShape,
+                .border(Sizing.strokeMd, theme.border, ChatShapes.card),
+            shape = ChatShapes.card,
             color = theme.background
         ) {
             Column {
@@ -197,7 +197,7 @@ fun FilePickerDialog(
                         null
                     },
                     singleLine = true,
-                    shape = RectangleShape,
+                    shape = ChatShapes.card,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = theme.accent,
                         unfocusedBorderColor = theme.border,
@@ -395,7 +395,7 @@ private fun SelectedFilesChips(
             Row(
                 modifier = Modifier
                     .background(theme.backgroundElement)
-                    .border(Sizing.strokeMd, theme.border, RectangleShape)
+                    .border(Sizing.strokeMd, theme.border, ChatShapes.card)
                     .clickable(role = Role.Button) { onRemove(file.path) }
                     .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,

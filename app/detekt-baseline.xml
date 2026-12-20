@@ -215,7 +215,7 @@
     <ID>FunctionNaming:TermuxExtraKeysBar.kt$@Composable private fun ModifierKey( label: String, active: Boolean, enabled: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>FunctionNaming:TermuxExtraKeysBar.kt$@Composable private fun RepeatableExtraKey( label: String, sequence: String, enabled: Boolean, onKeyPress: (String) -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>FunctionNaming:TermuxTerminalView.kt$@Composable fun TermuxTerminalView( emulator: TerminalEmulator?, onKeyInput: (String) -&gt; Unit, modifier: Modifier = Modifier, onTerminalViewReady: ((TerminalView) -&gt; Unit)? = null, onTerminalSizeChanged: ((rows: Int, cols: Int) -&gt; Unit)? = null, )</ID>
-    <ID>FunctionNaming:Theme.kt$@Composable fun PocketCodeTheme( themeName: String = "catppuccin", darkTheme: Boolean = isSystemInDarkTheme(), oledBlack: Boolean = false, content: @Composable () -&gt; Unit )</ID>
+    <ID>FunctionNaming:Theme.kt$@Composable fun PocketCodeTheme( themeName: String = "warm", darkTheme: Boolean = isSystemInDarkTheme(), oledBlack: Boolean = false, content: @Composable () -&gt; Unit )</ID>
     <ID>FunctionNaming:TodoTracker.kt$@Composable private fun TuiEmptyTodosView()</ID>
     <ID>FunctionNaming:TodoTracker.kt$@Composable private fun TuiTodoItem(todo: Todo)</ID>
     <ID>FunctionNaming:TodoTracker.kt$@Composable private fun TuiTodoList(todos: List&lt;Todo&gt;)</ID>

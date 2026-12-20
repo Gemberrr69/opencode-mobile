@@ -17,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -29,6 +28,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import dev.blazelight.p4oc.R
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
@@ -133,7 +133,7 @@ fun TuiButton(
             .heightIn(min = Sizing.minTouchTarget),
         enabled = enabled,
         colors = colors,
-        shape = RectangleShape,
+        shape = ChatShapes.pill,
         contentPadding = contentPadding,
         content = content
     )
@@ -158,7 +158,7 @@ fun TuiOutlinedButton(
             .heightIn(min = Sizing.minTouchTarget),
         enabled = enabled,
         colors = colors,
-        shape = RectangleShape,
+        shape = ChatShapes.pill,
         contentPadding = contentPadding,
         content = content
     )
@@ -183,7 +183,7 @@ fun TuiTextButton(
             .heightIn(min = Sizing.minTouchTarget),
         enabled = enabled,
         colors = colors,
-        shape = RectangleShape,
+        shape = ChatShapes.pill,
         contentPadding = contentPadding,
         content = content
     )
@@ -430,7 +430,7 @@ fun TuiChip(
             label = { Text(label, style = MaterialTheme.typography.labelMedium) },
             modifier = modifier.height(Sizing.chipHeight),
             enabled = enabled,
-            shape = RectangleShape,
+            shape = ChatShapes.pill,
             leadingIcon = leadingIcon?.let {
                 {
                     Icon(it, contentDescription = null, modifier = Modifier.size(Sizing.iconSm))
@@ -443,7 +443,7 @@ fun TuiChip(
             label = { Text(label, style = MaterialTheme.typography.labelMedium) },
             modifier = modifier.height(Sizing.chipHeight),
             enabled = false,
-            shape = RectangleShape,
+            shape = ChatShapes.pill,
             leadingIcon = leadingIcon?.let {
                 {
                     Icon(it, contentDescription = null, modifier = Modifier.size(Sizing.iconSm))
@@ -605,7 +605,7 @@ fun TuiSegmentedControl(
         modifier = modifier
             .fillMaxWidth()
             .height(Sizing.buttonHeightMd)
-            .border(Sizing.strokeMd, theme.border, RectangleShape),
+            .border(Sizing.strokeMd, theme.border, ChatShapes.card),
     ) {
         options.forEachIndexed { index, (id, label) ->
             if (index > 0) {
@@ -684,7 +684,7 @@ fun TuiAlertDialog(
         iconContentColor = theme.accent,
         titleContentColor = theme.text,
         textContentColor = theme.textMuted,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         icon = icon?.let { { Icon(it, contentDescription = null, modifier = Modifier.size(Sizing.iconLg)) } },
         title = {
             Text(
@@ -903,7 +903,7 @@ fun TuiBadge(
         modifier = modifier,
         color = containerColor,
         contentColor = contentColor,
-        shape = RectangleShape
+        shape = ChatShapes.pill
     ) {
         Text(
             text = text,
@@ -925,7 +925,7 @@ fun TuiStatusDot(
     Surface(
         modifier = modifier.size(size),
         color = color,
-        shape = RectangleShape
+        shape = ChatShapes.pill
     ) {}
 }
 
@@ -975,7 +975,7 @@ fun TuiSnackbar(
         contentColor = theme.text,
         actionContentColor = theme.accent,
         dismissActionContentColor = theme.accent,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         content = content
     )
 }
@@ -1028,15 +1028,15 @@ fun TuiSwitch(
         Box(
             modifier = Modifier
                 .size(Sizing.switchTrackWidth, Sizing.switchTrackHeight)
-                .background(trackBg, RectangleShape)
-                .border(Sizing.strokeMd, trackBorder, RectangleShape)
+                .background(trackBg, ChatShapes.pill)
+                .border(Sizing.strokeMd, trackBorder, ChatShapes.pill)
                 .padding(Sizing.switchKnobInset),
             contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
             Box(
                 modifier = Modifier
                     .size(Sizing.switchKnobSize)
-                    .background(knobColor, RectangleShape),
+                    .background(knobColor, ChatShapes.pill),
             )
         }
     }
@@ -1076,7 +1076,7 @@ fun TuiStepper(
             .border(
                 width = Sizing.strokeMd,
                 color = borderColor,
-                shape = RectangleShape
+                shape = ChatShapes.card
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {

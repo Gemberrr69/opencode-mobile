@@ -15,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -32,6 +31,7 @@ import dev.blazelight.p4oc.data.remote.dto.AgentDto
 import dev.blazelight.p4oc.data.remote.dto.ModelDto
 import dev.blazelight.p4oc.data.remote.dto.ModelInput
 import dev.blazelight.p4oc.data.remote.dto.reasoningEfforts
+import dev.blazelight.p4oc.ui.theme.ChatShapes
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.SemanticColors
 import dev.blazelight.p4oc.ui.theme.Sizing
@@ -166,7 +166,7 @@ fun ModelAgentSelectorBar(
                     Box {
                         Surface(
                             onClick = { showAgentPicker = true },
-                            shape = RectangleShape,
+                            shape = ChatShapes.card,
                             color = agentColor.copy(alpha = 0.1f),
                             border = androidx.compose.foundation.BorderStroke(
                                 Sizing.strokeMd,
@@ -243,7 +243,7 @@ fun ModelAgentSelectorBar(
                 if (availableModels.isNotEmpty()) {
                     Surface(
                         onClick = { showModelPicker = true },
-                        shape = androidx.compose.ui.graphics.RectangleShape,
+                        shape = ChatShapes.card,
                         color = theme.background,
                         border = androidx.compose.foundation.BorderStroke(Sizing.strokeMd, theme.border),
                         modifier = Modifier.height(Sizing.buttonHeightMd)
@@ -370,7 +370,7 @@ fun ModelPickerDialog(
                     .fillMaxWidth()
                     .fillMaxHeight(MODEL_PICKER_HEIGHT_FRACTION)
                     .testTag("model_picker_sheet"),
-                shape = RectangleShape,
+                shape = ChatShapes.card,
                 color = theme.backgroundPanel,
                 border = androidx.compose.foundation.BorderStroke(Sizing.strokeMd, theme.border)
             ) {
@@ -480,7 +480,7 @@ private fun ModelSearchField(query: String, onQueryChange: (String) -> Unit) {
     val theme = LocalOpenCodeTheme.current
     Surface(
         color = theme.backgroundElement,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         border = androidx.compose.foundation.BorderStroke(Sizing.strokeMd, theme.borderSubtle),
         modifier = Modifier
             .fillMaxWidth()
@@ -621,7 +621,7 @@ private fun ReasoningEffortSelect(
     Box {
         Surface(
             onClick = { expanded = true },
-            shape = RectangleShape,
+            shape = ChatShapes.card,
             color = theme.background,
             border = androidx.compose.foundation.BorderStroke(Sizing.strokeMd, theme.border),
             modifier = Modifier
@@ -677,7 +677,7 @@ private fun TuiFilterTab(
     val theme = LocalOpenCodeTheme.current
     Surface(
         color = if (selected) theme.backgroundElement else Color.Transparent,
-        shape = RectangleShape,
+        shape = ChatShapes.card,
         modifier = Modifier.selectable(
             selected = selected,
             onClick = onClick,

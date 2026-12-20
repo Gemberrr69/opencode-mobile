@@ -294,8 +294,8 @@
     <string name="chat_search_action">Search chat</string>
     <string name="chat_search_placeholder">Search in chat…</string>
     <string name="chat_search_no_matches">No matches</string>
-    <string name="chat_empty_title">Start a conversation</string>
-    <string name="chat_empty_description">Type a message below to begin</string>
+    <string name="chat_empty_title">How can I help you today?</string>
+    <string name="chat_empty_description">Ask about your code, or describe a task</string>
     <string name="chat_load_older_messages">Load older messages</string>
     <string name="chat_input_placeholder">Message OpenCode…</string>
     <string name="chat_input_placeholder_with_commands">Type a message or / for commands…</string>
@@ -1231,4 +1231,5 @@
     <string name="accounts_oauth_failed">Signing in did not finish.</string>
     <string name="accounts_oauth_expired">Signing in took too long. Try again.</string>
     <string name="accounts_disconnect_failed">Could not sign out.</string>
+    <string name="cd_more_options">More options</string>
 </resources>

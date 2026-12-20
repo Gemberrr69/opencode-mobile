@@ -70,7 +70,7 @@ fun TuiTopBar(
 
                 actions()
             }
-            HorizontalDivider(color = theme.border, thickness = Sizing.strokeThin)
+            HorizontalDivider(color = theme.borderSubtle, thickness = Sizing.strokeThin)
         }
     }
 }
