@@ -36,6 +36,16 @@ Instead of typing the address and password on the phone, show a QR code on your 
 
 The app saves the server and connects right away; next launches reconnect automatically. The QR code contains your password, so don't share it.
 
+## Run without a computer
+
+OpenCode can also run on the phone itself, inside [Termux](https://github.com/termux/termux-app/releases/latest):
+
+1. Install Termux (GitHub or F-Droid build).
+2. On the connect screen open **How to set up the phone (once)**, copy the setup command and paste it into Termux. It installs the `opencode` package and allows the app to start commands in Termux.
+3. Tap **Run on this phone**. The app starts `opencode serve` on `127.0.0.1:4096` in a Termux session and connects to it.
+
+Then sign in to your AI providers in **Settings → Accounts** (browser sign-in such as ChatGPT or Copilot, or an API key for Gemini, OpenAI, Anthropic and others), the same accounts `opencode auth login` manages on a computer.
+
 ## What it does
 
 You connect to an OpenCode server instance by entering its URL. From there you can:

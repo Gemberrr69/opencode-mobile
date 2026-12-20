@@ -63,6 +63,9 @@ internal class V2WorkspaceOpenCodeApi(
 ) : V2WorkspaceApiBase(next, http) {
     internal val forms = V2Forms(http, json)
 
+    /** Provider sign-ins (integrations) for a workspace directory on this connection. */
+    internal fun integrations(directory: String?): V2Integrations = V2Integrations(http, directory)
+
     private val dtoMapper = V2WorkspaceDtoMapper(v2Json)
 
     private suspend fun fetchVcsInfo(directory: String?, workspace: String?): V2VcsInfo {

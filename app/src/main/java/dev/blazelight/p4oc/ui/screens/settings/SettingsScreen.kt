@@ -46,6 +46,7 @@ fun SettingsScreen(
     onNavigateBack: () -> Unit,
     onDisconnect: () -> Unit,
     onProviderConfig: (() -> Unit)? = null,
+    onAccounts: (() -> Unit)? = null,
     onModelControls: (() -> Unit)? = null,
     onChatSettings: () -> Unit = {},
     onVisualSettings: () -> Unit = {},
@@ -92,6 +93,20 @@ fun SettingsScreen(
                 )
 
                 TuiSectionHeader(stringResource(R.string.settings_group_server, scopedServerName))
+
+                SettingsItem(
+                    icon = Icons.Default.Key,
+                    title = stringResource(R.string.accounts_title),
+                    subtitle = if (isConnected && onAccounts != null) {
+                        stringResource(R.string.accounts_settings_desc)
+                    } else {
+                        stringResource(R.string.settings_requires_connection)
+                    },
+                    onClick = onAccounts?.takeIf { isConnected },
+                    showChevron = isConnected && onAccounts != null,
+                    enabled = isConnected && onAccounts != null,
+                    testTag = "settings_accounts_item"
+                )
 
                 SettingsItem(
                     icon = Icons.Default.SmartToy,

@@ -140,4 +140,25 @@ class CredentialStore private constructor(
     fun clearAll() {
         prefs.edit().clear().apply()
     }
+
+    // ── OpenCode server running on this phone ───────────────────────────
+
+    /**
+     * The password the on-phone OpenCode server (started in Termux) is launched with.
+     * Created on first use and kept, so a server that is already running stays reachable.
+     */
+    fun getOrCreateLocalServerPassword(): String {
+        prefs.getString(KEY_LOCAL_SERVER_PASSWORD, null)?.let { return it }
+        val random = java.security.SecureRandom()
+        val password = buildString {
+            repeat(LOCAL_PASSWORD_LENGTH) { append(LOCAL_PASSWORD_ALPHABET[random.nextInt(LOCAL_PASSWORD_ALPHABET.length)]) }
+        }
+        prefs.edit().putString(KEY_LOCAL_SERVER_PASSWORD, password).apply()
+        return password
+    }
 }
+
+private const val KEY_LOCAL_SERVER_PASSWORD = "local_server_password"
+private const val LOCAL_PASSWORD_LENGTH = 24
+// Letters and digits only: the password is placed in a shell command without quoting concerns.
+private const val LOCAL_PASSWORD_ALPHABET = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
