@@ -124,6 +124,11 @@ val viewModelModule = module {
     viewModelOf(::NotificationSettingsViewModel)
     viewModelOf(::LicensesViewModel)
     viewModel { params ->
+        dev.blazelight.p4oc.ui.screens.settings.AccountsViewModel(
+            params.get<WorkspaceRepositoryOwner>().workspaceClient,
+        )
+    }
+    viewModel { params ->
         ProviderConfigViewModel(
             params.get<WorkspaceRepositoryOwner>().workspaceClient,
             get(),

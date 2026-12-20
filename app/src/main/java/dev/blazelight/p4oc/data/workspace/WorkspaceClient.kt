@@ -6,6 +6,8 @@ import dev.blazelight.p4oc.core.network.ConnectionState
 import dev.blazelight.p4oc.core.network.OpenCodeApi
 import dev.blazelight.p4oc.core.network.V2FormInfo
 import dev.blazelight.p4oc.core.network.V2WorkspaceOpenCodeApi
+import dev.blazelight.p4oc.data.accounts.LegacyProviderAccounts
+import dev.blazelight.p4oc.data.accounts.ProviderAccounts
 import dev.blazelight.p4oc.data.remote.dto.AddMcpServerRequest
 import dev.blazelight.p4oc.data.remote.dto.AgentDto
 import dev.blazelight.p4oc.data.remote.dto.CommandDto
@@ -201,6 +203,13 @@ class WorkspaceClient(
         val currentConfig = api.getConfig(directory, workspace = null)
         return api.updateConfig(currentConfig.copy(model = model), directory, workspace = null)
     }
+
+    /** Provider sign-ins (API keys, browser sign-ins) stored on this workspace's server. */
+    val providerAccounts: ProviderAccounts
+        get() = when (val current = api) {
+            is V2WorkspaceOpenCodeApi -> current.integrations(directory)
+            else -> LegacyProviderAccounts(current, directory)
+        }
 
     suspend fun getProviderAuthMethods(): Map<String, List<ProviderAuthMethodDto>> =
         api.getProviderAuthMethods(directory, workspace = null)

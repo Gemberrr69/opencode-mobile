@@ -46,6 +46,8 @@ sealed class Screen(val route: String) {
 
     data object ProviderConfig : Screen("settings/providers")
 
+    data object Accounts : Screen("settings/accounts")
+
     data object Git : Screen("git?projectId={projectId}") {
         fun createRoute(projectId: String? = null) =
             if (projectId != null) "git?projectId=${projectId.routeEncode()}" else "git"

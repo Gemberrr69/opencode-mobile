@@ -535,7 +535,7 @@ fun TabNavHost(
                         }
                     },
                     onProviderAuthRequired = {
-                        navController.navigate(Screen.ProviderConfig.route)
+                        navController.navigate(Screen.Accounts.route)
                     },
                     onSessionLoaded = { sessionId, sessionTitle ->
                         // Update tab's session binding
@@ -734,6 +734,9 @@ fun TabNavHost(
                     onProviderConfig = {
                         navController.navigate(Screen.ProviderConfig.route)
                     },
+                    onAccounts = {
+                        navController.navigate(Screen.Accounts.route)
+                    },
                     onModelControls = {
                         navController.navigate(Screen.ModelControls.route)
                     },
@@ -770,6 +773,23 @@ fun TabNavHost(
                     backStackEntry.destination.route
                 )
                 dev.blazelight.p4oc.ui.screens.licenses.LicensesScreen(
+                    onNavigateBack = { navController.popBackStack() }
+                )
+            }
+
+            composable(Screen.Accounts.route) { backStackEntry ->
+                TouchWorkspaceViewModel(
+                    backStackEntry,
+                    navController,
+                    workspaceRoute,
+                    workspaceOwner,
+                    backStackEntry.destination.route
+                )
+                dev.blazelight.p4oc.ui.screens.settings.AccountsScreen(
+                    viewModel = koinViewModel(
+                        key = "${workspaceOwner.tabId}:${workspaceOwner.generation.value}:accounts",
+                        parameters = { parametersOf(workspaceOwner) },
+                    ),
                     onNavigateBack = { navController.popBackStack() }
                 )
             }
